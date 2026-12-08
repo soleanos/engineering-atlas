@@ -1,0 +1,106 @@
+<!doctype html><html lang="fr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Comprendre chaque millisecondes du parcours d&#x27;une requête entre client et serveur."><meta name="theme-color" content="#070b14"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Réseau, DNS, TLS &amp; HTTP moderne · Engineering Atlas</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/search-index.js"></script><script defer src="assets/site.js"></script></head><body><a class="skip" href="#main">Aller au contenu</a><header class="top"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">EA</span><span class="brand-name">Engineering Atlas<small>Software Engineering · Knowledge Base</small></span></a><nav class="topnav" id="topnav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="rules.html">Règles d’or</a><a href="library.html" aria-current="page">Bibliothèque</a><a href="assets.html">Mes assets</a><a href="about.html">Approche</a></nav><div class="controls"><button type="button" class="control search-trigger" data-search aria-label="Rechercher">⌕ <span class="search-label">Rechercher…</span><kbd>Ctrl K</kbd></button><button type="button" class="control icon-btn" id="theme" aria-label="Changer le thème">☀</button><button type="button" class="control mobile-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="topnav">☰</button></div></header><progress class="read-progress" id="read-progress" value="0" max="100" aria-hidden="true"></progress><main id="main"><div class="article-layout"><aside class="sidebar" aria-label="Navigation des guides"><div class="sidebar-label">Navigation</div><a href="library.html">← Tous les guides</a><a href="rules.html">← Toutes les règles</a><div class="sidebar-label">Fondamentaux CS</div><a href="guide-algorithms-structures.html">Algorithmique &amp; structures de données</a><a href="guide-networking-web.html" aria-current="page">Réseau, DNS, TLS &amp; HTTP moderne</a><a href="guide-concurrency.html">Concurrence, parallélisme &amp; async</a><a href="guide-system-design.html">System Design &amp; systèmes distribués</a><div class="sidebar-label">Architecture</div><a href="guide-clean-architecture.html">Clean Architecture &amp; hexagonale</a><a href="guide-patterns.html">Design patterns (GoF &amp; distribués)</a><a href="guide-api-design.html">API REST &amp; Contract First</a><a href="guide-data.html">Données, SQL &amp; événements</a><div class="sidebar-label">Clean Code &amp; Craft</div><a href="guide-clean-code.html">Clean Code, SOLID &amp; dette technique</a><a href="guide-conventions.html">Conventions, Git &amp; documentation vivante</a><div class="sidebar-label">Stacks techniques</div><a href="guide-java-spring.html">Java &amp; Spring Boot en production</a><a href="guide-frontend.html">Angular &amp; qualité frontend</a><a href="guide-graphql-bff.html">BFF, GraphQL &amp; fédération</a><div class="sidebar-label">Qualité &amp; Tests</div><a href="guide-testing.html">Quality engineering &amp; stratégie de test</a><a href="guide-nfr.html">Exigences non fonctionnelles (NFR &amp; SLO)</a><a href="guide-code-review.html">Code review &amp; Pull Requests</a><a href="guide-digital-quality.html">Évaluation de la qualité numérique</a><div class="sidebar-label">DevSecOps &amp; Sécurité</div><a href="guide-cicd.html">CI/CD, GitOps &amp; DevSecOps</a><a href="guide-security.html">Sécurité applicative &amp; supply chain</a><div class="sidebar-label">Exploitation &amp; SRE</div><a href="guide-observability.html">Observabilité, SRE &amp; incidents</a><div class="sidebar-label">Leadership &amp; IA</div><a href="guide-project-framing.html">Cadrage, C4, DoR &amp; conception technique</a><a href="guide-leadership.html">Posture Tech Lead &amp; arbitrages</a><a href="guide-agentic.html">Engineering agentique &amp; IA maîtrisée</a></aside><article class="article" data-accent="fundamentals"><div class="breadcrumbs"><a href="index.html">Accueil</a> / <a href="library.html">Bibliothèque</a> / Fondamentaux CS</div><span class="eyebrow">λ Fondamentaux CS</span><h1>Réseau, DNS, TLS &amp; HTTP moderne</h1><p class="lead">Comprendre chaque millisecondes du parcours d&#x27;une requête entre client et serveur.</p><div class="article-meta"><span class="tag">Synthèse ingénieur</span><span class="tag">2 min de lecture</span><span class="tag">Schéma dédié</span></div><figure class="diagram" data-diagram="networking-web" data-accent="fundamentals"><div class="diagram-bar"><span>◉ &nbsp; CYCLE DE REQUÊTE / HTTP &amp; TLS</span><span class="diagram-id">NETWORKING-WEB</span></div><div class="diagram-canvas"><svg viewBox="0 0 640 310" role="img" aria-labelledby="diag-networking-web-title diag-networking-web-desc"><title id="diag-networking-web-title">Diagramme de séquence DNS, TCP, TLS 1.3 et HTTP</title><desc id="diag-networking-web-desc">Échanges chronologiques entre Client, Résolveur DNS, Edge/CDN et Serveur Origin.</desc><g font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" text-anchor="middle">
+  <rect x="30" y="16" width="110" height="34" rx="8" fill="var(--panel2)" stroke="var(--accent)"/>
+  <text x="85" y="37" fill="var(--text)" font-weight="700">Navigateur</text>
+  <rect x="200" y="16" width="110" height="34" rx="8" fill="var(--panel2)" stroke="var(--line)"/>
+  <text x="255" y="37" fill="var(--text)" font-weight="700">DNS</text>
+  <rect x="365" y="16" width="110" height="34" rx="8" fill="var(--panel2)" stroke="var(--accent2)"/>
+  <text x="420" y="37" fill="var(--text)" font-weight="700">Edge / CDN</text>
+  <rect x="520" y="16" width="100" height="34" rx="8" fill="var(--panel2)" stroke="var(--line)"/>
+  <text x="570" y="37" fill="var(--text)" font-weight="700">Origin API</text>
+</g>
+<g stroke="var(--line)" stroke-width="1.2" stroke-dasharray="4 4">
+  <line x1="85" y1="50" x2="85" y2="290"/>
+  <line x1="255" y1="50" x2="255" y2="290"/>
+  <line x1="420" y1="50" x2="420" y2="290"/>
+  <line x1="570" y1="50" x2="570" y2="290"/>
+</g>
+<g font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10">
+  <path d="M85 82 H250" stroke="var(--accent)" stroke-width="1.6"/>
+  <polygon points="250,78 258,82 250,86" fill="var(--accent)"/>
+  <text x="170" y="75" text-anchor="middle" fill="var(--muted)">1. DNS Lookup (TTL / AAAA)</text>
+  <path d="M255 104 H93" stroke="var(--dim)" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <polygon points="93,100 85,104 93,108" fill="var(--dim)"/>
+  <text x="170" y="99" text-anchor="middle" fill="var(--dim)">IP Edge</text>
+
+  <path d="M85 136 H412" stroke="var(--accent2)" stroke-width="1.6"/>
+  <polygon points="412,132 420,136 412,140" fill="var(--accent2)"/>
+  <text x="252" y="129" text-anchor="middle" fill="var(--accent2)">2. TCP SYN → SYN-ACK / ACK (1 RTT)</text>
+
+  <path d="M85 170 H412" stroke="var(--accent)" stroke-width="1.6"/>
+  <polygon points="412,166 420,170 412,174" fill="var(--accent)"/>
+  <text x="252" y="163" text-anchor="middle" fill="var(--accent)">3. TLS 1.3 ClientHello + KeyShare (1 RTT)</text>
+
+  <path d="M85 208 H412" stroke="var(--text)" stroke-width="1.8"/>
+  <polygon points="412,204 420,208 412,212" fill="var(--text)"/>
+  <text x="252" y="201" text-anchor="middle" fill="var(--text)">4. HTTP/2 Multiplexing · ETag / Cache-Control</text>
+
+  <rect x="372" y="220" width="96" height="22" rx="5" fill="var(--panel)" stroke="var(--accent)"/>
+  <text x="420" y="235" text-anchor="middle" fill="var(--accent)">Cache HIT / MISS</text>
+
+  <path d="M420 256 H562" stroke="var(--warn)" stroke-width="1.6"/>
+  <polygon points="562,252 570,256 562,260" fill="var(--warn)"/>
+  <text x="495" y="249" text-anchor="middle" fill="var(--muted)">Si MISS</text>
+
+  <path d="M570 278 H93" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <polygon points="93,274 85,278 93,282" fill="var(--accent)"/>
+  <text x="330" y="272" text-anchor="middle" fill="var(--accent)">200 OK · Brotli · Keep-Alive réutilisé</text>
+</g></svg></div><figcaption class="diagram-caption"><span>Anatomie d&#x27;une requête HTTPS moderne</span><span class="diagram-sub">DNS · HANDSHAKE TCP/TLS 1.3 · MULTIPLEXAGE HTTP/2 · CACHE</span></figcaption></figure><div class="prose"><h2 id="le-voyage-d-une-requete-https">Le voyage d'une requête HTTPS</h2>
+<p>Chaque requête web traverse plusieurs couches. En connaître le coût explique immédiatement pourquoi le keep-alive, la proximité géographique et la mise en cache comptent autant que le temps SQL.</p>
+<ol>
+<li><strong>DNS</strong> : résolution hiérarchique avec cache selon le <code>TTL</code>. Un DNS lent ajoute de la latence sur toute nouvelle connexion.</li>
+<li><strong>TCP (3-way handshake)</strong> : échange <code>SYN → SYN-ACK → ACK</code> (1 RTT). Les connexions persistantes (<code>Keep-Alive</code>) évitent de payer ce coût à chaque requête.</li>
+<li><strong>TLS 1.3</strong> : négociation chiffrée réduite à 1 RTT (voire 0-RTT en reprise), validation de la chaîne de certificats et choix des algorithmes AEAD modernes.</li>
+<li><strong>HTTP</strong> : transmission de la requête, négociation de contenu, compression (<code>br</code> / <code>gzip</code>) et politiques de cache.</li>
+</ol>
+<h2 id="http-1-1-vs-http-2-vs-http-3-quic">HTTP/1.1 vs HTTP/2 vs HTTP/3 (QUIC)</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tableau défilant"><table>
+<thead>
+<tr>
+  <th>Protocole</th>
+  <th>Transport</th>
+  <th>Multiplexage</th>
+  <th>Atout clé</th>
+  <th>Limite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>HTTP/1.1</td>
+  <td>TCP</td>
+  <td>Non (files séquentielles)</td>
+  <td>Simple, universel</td>
+  <td>Head-of-line blocking HTTP, 6 connexions/domaine</td>
+</tr>
+<tr>
+  <td>HTTP/2</td>
+  <td>TCP</td>
+  <td>Oui (streams sur 1 connexion)</td>
+  <td>Compression HPACK, parallélisme</td>
+  <td>HOL blocking au niveau paquet TCP si perte réseau</td>
+</tr>
+<tr>
+  <td>HTTP/3</td>
+  <td>QUIC (UDP)</td>
+  <td>Streams indépendants</td>
+  <td>Reprise rapide (mobile), 0-RTT</td>
+  <td>Pare-feux UDP parfois restrictifs en entreprise</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="maitriser-le-cache-http">Maîtriser le cache HTTP</h2>
+<p>Un cache bien configuré divise la charge serveur et améliore radicalement le LCP.</p>
+<div class="code-block" data-lang="HTTP"><div class="code-head"><span class="code-lang">HTTP</span></div><pre><code class="language-http">Cache-Control: public, max-age=31536000, immutable
+</code></pre></div>
+<ul>
+<li><strong>Assets versionnés par hash</strong> (<code>app.8f1c2.js</code>) : <code>max-age=31536000, immutable</code> pour éviter toute revalidation.</li>
+<li><strong>Réponses API dynamiques publiques</strong> : <code>max-age=60, stale-while-revalidate=300</code> ou validation conditionnelle via <code>ETag</code> / <code>If-None-Match</code> (<code>304 Not Modified</code>).</li>
+<li><strong>Données privées ou sensibles</strong> : <code>Cache-Control: no-store</code> pour interdire tout stockage intermédiaire (CDN/proxy).</li>
+</ul>
+<h2 id="dns-load-balancing-reverse-proxy-et-cors">DNS, Load Balancing, Reverse Proxy et CORS</h2>
+<ul>
+<li><strong>L4 vs L7 Load Balancer</strong> : le L4 route rapidement par IP/port TCP ; le L7 inspecte HTTP (chemin, en-têtes, terminaison TLS, routage canary, rate limiting).</li>
+<li><strong>Reverse proxy (Nginx, Envoy)</strong> : protège les serveurs applicatifs des clients lents (slowloris), gère TLS, compression et en-têtes <code>Forwarded</code> / <code>X-Forwarded-For</code>.</li>
+<li><strong>CORS</strong> : mécanisme de sécurité <strong>navigateur</strong> (Same-Origin Policy). Ne jamais configurer <code>Access-Control-Allow-Origin: *</code> avec <code>Access-Control-Allow-Credentials: true</code>, et garder des règles explicites par environnement.</li>
+</ul>
+<div class="callout callout-warn"><span class="callout-badge">▲ PIÈGE COURANT</span><div class="callout-body"><p>oublier de borner les pools de connexions keep-alive ou laisser le backend bloqué en attente infinie sur un client mobile coupé (d'où l'importance des timeouts de lecture et d'écriture côté reverse proxy).</p></div></div>
+</div><section class="related-box" aria-label="Pour approfondir"><div class="sidebar-label">Pour approfondir &amp; dépôts associés</div><div class="related-grid"><a class="related-chip" data-accent="fundamentals" href="guide-system-design.html"><span class="chip-type">GUIDE · Fondamentaux</span><strong>System Design &amp; systèmes distribués</strong></a><a class="related-chip" data-accent="architecture" href="guide-api-design.html"><span class="chip-type">GUIDE · Architecture</span><strong>API REST &amp; Contract First</strong></a><a class="related-chip" data-accent="delivery" href="guide-security.html"><span class="chip-type">GUIDE · DevSecOps</span><strong>Sécurité applicative &amp; supply chain</strong></a><a class="related-chip" data-accent="delivery" href="rule-02-security.html"><span class="chip-type">RÈGLE 02</span><strong>Sécurité by design</strong></a><a class="related-chip" data-accent="architecture" href="rule-03-contract.html"><span class="chip-type">RÈGLE 03</span><strong>Contract First</strong></a><a class="related-chip" data-accent="architecture" href="rule-14-resilience.html"><span class="chip-type">RÈGLE 14</span><strong>Résilience explicite</strong></a></div></section><nav class="pager" aria-label="Navigation séquentielle"><a class="pager-link prev" href="guide-algorithms-structures.html"><small>← Précédent</small><strong>Algorithmique &amp; structures de données</strong></a><a class="pager-link next" href="guide-concurrency.html"><small>Suivant →</small><strong>Concurrence, parallélisme &amp; async</strong></a></nav></article><aside class="toc" aria-label="Sommaire"><div class="sidebar-label">Sur cette page</div><a href="#le-voyage-d-une-requete-https">Le voyage d&#x27;une requête HTTPS</a><a href="#http-1-1-vs-http-2-vs-http-3-quic">HTTP/1.1 vs HTTP/2 vs HTTP/3 (QUIC)</a><a href="#maitriser-le-cache-http">Maîtriser le cache HTTP</a><a href="#dns-load-balancing-reverse-proxy-et-cors">DNS, Load Balancing, Reverse Proxy et CORS</a></aside></div></main><footer class="footer"><div class="wrap"><span>ENGINEERING ATLAS / Référentiel d’ingénierie logicielle · 2026</span><span><a href="library.html">Bibliothèque</a> · <a href="rules.html">Règles d’or</a> · <a href="assets.html">Projets &amp; kits</a> · <a href="https://github.com/soleanos" target="_blank" rel="noopener noreferrer">GitHub @soleanos ↗</a> · <a href="#main">Haut de page ↑</a></span></div></footer><dialog class="search-dialog" id="search-dialog" aria-labelledby="search-query"><div class="search-head"><span class="search-glyph" aria-hidden="true">⌕</span><input id="search-query" type="search" placeholder="Big-O, CAP, SOLID, OpenAPI, Kafka, OIDC…" aria-label="Rechercher dans les fiches" autocomplete="off"><button type="button" class="control" id="close-search" aria-label="Fermer la recherche">Esc</button></div><div class="search-results" id="search-results" aria-live="polite"></div><div class="search-foot"><span>↑↓ naviguer</span><span>↵ ouvrir</span><span>Esc fermer</span></div></dialog></body></html>

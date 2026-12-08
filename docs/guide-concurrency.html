@@ -1,0 +1,112 @@
+<!doctype html><html lang="fr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Éviter race conditions, deadlocks et saturation de threads sous charge."><meta name="theme-color" content="#070b14"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Concurrence, parallélisme &amp; async · Engineering Atlas</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/search-index.js"></script><script defer src="assets/site.js"></script></head><body><a class="skip" href="#main">Aller au contenu</a><header class="top"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">EA</span><span class="brand-name">Engineering Atlas<small>Software Engineering · Knowledge Base</small></span></a><nav class="topnav" id="topnav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="rules.html">Règles d’or</a><a href="library.html" aria-current="page">Bibliothèque</a><a href="assets.html">Mes assets</a><a href="about.html">Approche</a></nav><div class="controls"><button type="button" class="control search-trigger" data-search aria-label="Rechercher">⌕ <span class="search-label">Rechercher…</span><kbd>Ctrl K</kbd></button><button type="button" class="control icon-btn" id="theme" aria-label="Changer le thème">☀</button><button type="button" class="control mobile-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="topnav">☰</button></div></header><progress class="read-progress" id="read-progress" value="0" max="100" aria-hidden="true"></progress><main id="main"><div class="article-layout"><aside class="sidebar" aria-label="Navigation des guides"><div class="sidebar-label">Navigation</div><a href="library.html">← Tous les guides</a><a href="rules.html">← Toutes les règles</a><div class="sidebar-label">Fondamentaux CS</div><a href="guide-algorithms-structures.html">Algorithmique &amp; structures de données</a><a href="guide-networking-web.html">Réseau, DNS, TLS &amp; HTTP moderne</a><a href="guide-concurrency.html" aria-current="page">Concurrence, parallélisme &amp; async</a><a href="guide-system-design.html">System Design &amp; systèmes distribués</a><div class="sidebar-label">Architecture</div><a href="guide-clean-architecture.html">Clean Architecture &amp; hexagonale</a><a href="guide-patterns.html">Design patterns (GoF &amp; distribués)</a><a href="guide-api-design.html">API REST &amp; Contract First</a><a href="guide-data.html">Données, SQL &amp; événements</a><div class="sidebar-label">Clean Code &amp; Craft</div><a href="guide-clean-code.html">Clean Code, SOLID &amp; dette technique</a><a href="guide-conventions.html">Conventions, Git &amp; documentation vivante</a><div class="sidebar-label">Stacks techniques</div><a href="guide-java-spring.html">Java &amp; Spring Boot en production</a><a href="guide-frontend.html">Angular &amp; qualité frontend</a><a href="guide-graphql-bff.html">BFF, GraphQL &amp; fédération</a><div class="sidebar-label">Qualité &amp; Tests</div><a href="guide-testing.html">Quality engineering &amp; stratégie de test</a><a href="guide-nfr.html">Exigences non fonctionnelles (NFR &amp; SLO)</a><a href="guide-code-review.html">Code review &amp; Pull Requests</a><a href="guide-digital-quality.html">Évaluation de la qualité numérique</a><div class="sidebar-label">DevSecOps &amp; Sécurité</div><a href="guide-cicd.html">CI/CD, GitOps &amp; DevSecOps</a><a href="guide-security.html">Sécurité applicative &amp; supply chain</a><div class="sidebar-label">Exploitation &amp; SRE</div><a href="guide-observability.html">Observabilité, SRE &amp; incidents</a><div class="sidebar-label">Leadership &amp; IA</div><a href="guide-project-framing.html">Cadrage, C4, DoR &amp; conception technique</a><a href="guide-leadership.html">Posture Tech Lead &amp; arbitrages</a><a href="guide-agentic.html">Engineering agentique &amp; IA maîtrisée</a></aside><article class="article" data-accent="fundamentals"><div class="breadcrumbs"><a href="index.html">Accueil</a> / <a href="library.html">Bibliothèque</a> / Fondamentaux CS</div><span class="eyebrow">λ Fondamentaux CS</span><h1>Concurrence, parallélisme &amp; async</h1><p class="lead">Éviter race conditions, deadlocks et saturation de threads sous charge.</p><div class="article-meta"><span class="tag">Synthèse ingénieur</span><span class="tag">3 min de lecture</span><span class="tag">Schéma dédié</span></div><figure class="diagram" data-diagram="concurrency" data-accent="fundamentals"><div class="diagram-bar"><span>◉ &nbsp; MODÈLES D&#x27;EXÉCUTION / CONCURRENCE</span><span class="diagram-id">CONCURRENCY</span></div><div class="diagram-canvas"><svg viewBox="0 0 640 295" role="img" aria-labelledby="diag-concurrency-title diag-concurrency-desc"><title id="diag-concurrency-title">Comparaison de trois modèles de concurrence</title><desc id="diag-concurrency-desc">Comparaison entre Thread-per-request, Event Loop mono-thread et Virtual Threads avec montage sur threads porteurs.</desc><g font-family="ui-monospace,SFMono-Regular,Consolas,monospace">
+  <rect x="18" y="18" width="190" height="258" rx="12" fill="var(--panel2)" stroke="var(--line)"/>
+  <text x="113" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--warn)">1. THREAD-PER-REQ</text>
+  <text x="113" y="58" text-anchor="middle" font-size="9.5" fill="var(--dim)">1 requête = 1 thread OS (~1 Mo)</text>
+  <g fill="var(--panel)" stroke="var(--line)">
+    <rect x="34" y="74" width="158" height="32" rx="6"/>
+    <rect x="34" y="114" width="158" height="32" rx="6"/>
+    <rect x="34" y="154" width="158" height="32" rx="6"/>
+  </g>
+  <rect x="100" y="81" width="60" height="18" rx="4" fill="var(--warn)" opacity="0.25"/>
+  <rect x="85" y="121" width="85" height="18" rx="4" fill="var(--warn)" opacity="0.25"/>
+  <rect x="110" y="161" width="55" height="18" rx="4" fill="var(--warn)" opacity="0.25"/>
+  <text x="44" y="94" font-size="10" fill="var(--text)">T1</text>
+  <text x="130" y="94" font-size="9" text-anchor="middle" fill="var(--warn)">Bloqué I/O</text>
+  <text x="44" y="134" font-size="10" fill="var(--text)">T2</text>
+  <text x="128" y="134" font-size="9" text-anchor="middle" fill="var(--warn)">Bloqué DB</text>
+  <text x="44" y="174" font-size="10" fill="var(--text)">T3</text>
+  <text x="137" y="174" font-size="9" text-anchor="middle" fill="var(--warn)">Attente</text>
+  <text x="113" y="216" text-anchor="middle" font-size="10" fill="var(--muted)">Simple à déboguer</text>
+  <text x="113" y="234" text-anchor="middle" font-size="10" fill="var(--danger)">Saturé si I/O lent</text>
+  <text x="113" y="256" text-anchor="middle" font-size="9.5" fill="var(--dim)">Garde : Pool borné</text>
+
+  <rect x="225" y="18" width="190" height="258" rx="12" fill="var(--panel2)" stroke="var(--accent2)"/>
+  <text x="320" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent2)">2. EVENT LOOP</text>
+  <text x="320" y="58" text-anchor="middle" font-size="9.5" fill="var(--dim)">1 thread non-bloquant + I/O async</text>
+  <circle cx="320" cy="118" r="38" fill="var(--panel)" stroke="var(--accent2)" stroke-width="2" stroke-dasharray="18 5"/>
+  <polygon points="354,102 362,115 347,114" fill="var(--accent2)"/>
+  <text x="320" y="115" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">Event</text>
+  <text x="320" y="129" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent2)">Loop</text>
+  <rect x="245" y="172" width="150" height="24" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+  <text x="320" y="188" text-anchor="middle" font-size="9.5" fill="var(--muted)">File callbacks / Promises</text>
+  <text x="320" y="218" text-anchor="middle" font-size="10" fill="var(--accent)">Très haute densité I/O</text>
+  <text x="320" y="236" text-anchor="middle" font-size="10" fill="var(--danger)">1 calcul CPU bloque tout</text>
+  <text x="320" y="256" text-anchor="middle" font-size="9.5" fill="var(--dim)">Garde : Worker pool CPU</text>
+
+  <rect x="432" y="18" width="190" height="258" rx="12" fill="var(--panel2)" stroke="var(--accent)"/>
+  <text x="527" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">3. VIRTUAL THREADS</text>
+  <text x="527" y="58" text-anchor="middle" font-size="9.5" fill="var(--dim)">M tâches → N carrier threads</text>
+  <g fill="var(--panel)" stroke="var(--accent)" stroke-width="1.2">
+    <rect x="448" y="74" width="46" height="24" rx="5"/><rect x="504" y="74" width="46" height="24" rx="5"/><rect x="560" y="74" width="46" height="24" rx="5"/>
+    <rect x="448" y="106" width="46" height="24" rx="5"/><rect x="504" y="106" width="46" height="24" rx="5"/><rect x="560" y="106" width="46" height="24" rx="5"/>
+  </g>
+  <g font-size="9.5" text-anchor="middle" fill="var(--text)">
+    <text x="471" y="90">VT-1</text><text x="527" y="90">VT-2</text><text x="583" y="90">VT-3</text>
+    <text x="471" y="122">VT-4</text><text x="527" y="122">VT-5</text><text x="583" y="122">VT-N</text>
+  </g>
+  <path d="M527 136 V154" stroke="var(--accent)" stroke-width="1.6"/>
+  <polygon points="523,152 527,160 531,152" fill="var(--accent)"/>
+  <rect x="448" y="164" width="158" height="32" rx="7" fill="var(--panel)" stroke="var(--accent2)"/>
+  <text x="527" y="184" text-anchor="middle" font-size="10" fill="var(--text)">Carrier Pool (N = CPU)</text>
+  <text x="527" y="218" text-anchor="middle" font-size="10" fill="var(--accent)">Code impératif + scalable</text>
+  <text x="527" y="236" text-anchor="middle" font-size="10" fill="var(--warn)">Attention au pinning / pools</text>
+  <text x="527" y="256" text-anchor="middle" font-size="9.5" fill="var(--dim)">Garde : Semaphore / Bulkhead</text>
+</g></svg></div><figcaption class="diagram-caption"><span>Threads OS vs Event Loop vs Virtual Threads</span><span class="diagram-sub">ISOLATION DES POOLS · NON-BLOQUANT · BACKPRESSURE</span></figcaption></figure><div class="prose"><h2 id="concurrence-n-est-pas-parallelisme">Concurrence n'est pas parallélisme</h2>
+<ul>
+<li><strong>Concurrence</strong> : structurer plusieurs tâches qui progressent de façon entrelacée (y compris sur 1 cœur CPU, ex. Event Loop).</li>
+<li><strong>Parallélisme</strong> : exécuter physiquement plusieurs calculs au même instant sur plusieurs cœurs CPU.</li>
+</ul>
+<p>Un service web I/O-bound passe la majorité de son temps à attendre la base de données ou une API distante : le choix du modèle d'exécution conditionne directement le débit maximal avant saturation.</p>
+<h2 id="comparatif-des-modeles-d-execution">Comparatif des modèles d'exécution</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tableau défilant"><table>
+<thead>
+<tr>
+  <th>Modèle</th>
+  <th>Idéal pour</th>
+  <th>Risque principal</th>
+  <th>Garde-fou indispensable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Thread-per-request</strong> (OS)</td>
+  <td>Simplicité, workloads CPU modérés</td>
+  <td>Coût mémoire (~1 Mo/thread) et context switching</td>
+  <td>Pool HTTP borné + timeouts courts</td>
+</tr>
+<tr>
+  <td><strong>Event Loop</strong> (Node, WebFlux)</td>
+  <td>Très forte concurrence I/O, streaming</td>
+  <td>Un calcul CPU ou appel bloquant fige tout le loop</td>
+  <td>Déporter le CPU vers un worker pool</td>
+</tr>
+<tr>
+  <td><strong>Virtual Threads</strong> (Java 21+)</td>
+  <td>Code impératif lisible à très haute concurrence I/O</td>
+  <td>Pinning sur anciens blocs <code>synchronized</code> + I/O, saturation DB</td>
+  <td>Limiter l'accès aux ressources aval par <code>Semaphore</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="dangers-classiques-et-comment-les-prevenir">Dangers classiques et comment les prévenir</h2>
+<ul>
+<li><strong>Race condition</strong> : deux fils lisent puis écrivent une même donnée sans synchronisation atomique → préférer l'immutabilité, les opérations atomiques (<code>AtomicLong</code>, <code>UPDATE ... WHERE version = ?</code>), ou des files dédiées.</li>
+<li><strong>Deadlock</strong> : A détient verrou 1 et attend verrou 2 ; B détient verrou 2 et attend verrou 1 → toujours acquérir les verrous dans un <strong>ordre canonique</strong>, avec timeout (<code>tryLock</code>).</li>
+<li><strong>Thread pool starvation</strong> : réutiliser le même pool pour l'appelant et l'appelé imbriqué → séparer les pools par criticité/dépendance (pattern Bulkhead).</li>
+<li><strong>Contention cachée</strong> : augmenter le nombre de threads applicatifs de 200 à 2 000 alors que le pool PostgreSQL n'a que 20 connexions ne fait qu'empiler les files d'attente.</li>
+</ul>
+<h2 id="backpressure-et-gestion-des-taches-asynchrones">Backpressure et gestion des tâches asynchrones</h2>
+<p>Tout producteur plus rapide que son consommateur finit par provoquer un <code>OutOfMemoryError</code> si la file intermédiaire est infinie.</p>
+<div class="code-block" data-lang="JAVA"><div class="code-head"><span class="code-lang">JAVA</span></div><pre><code class="language-java">// Exemple conceptuel : exécuteur borné avec politique de rejet explicite
+ExecutorService workers = new ThreadPoolExecutor(
+    4, 8, 60L, TimeUnit.SECONDS,
+    new ArrayBlockingQueue&lt;&gt;(200),
+    new ThreadPoolExecutor.AbortPolicy()
+);
+</code></pre></div>
+<ul>
+<li><strong>Files bornées</strong> : préférer un rejet rapide (<code>429 Too Many Requests</code> / <code>503</code>) à une file mémoire illimitée qui s'effondre pour tous les clients.</li>
+<li><strong>Propagations</strong> : transférer explicitement contexte de trace (<code>MDC</code> / OpenTelemetry) et annulation (<code>Context</code> / <code>CancellationToken</code> / Structured Concurrency) aux sous-tâches.</li>
+</ul>
+<div class="callout callout-tip"><span class="callout-badge">◆ À RETENIR</span><div class="callout-body"><p>la concurrence sûre commence par éliminer l'état partagé mutable ; là où il reste indispensable, protéger la frontière par un invariant atomique et borner chaque file d'attente.</p></div></div>
+</div><section class="related-box" aria-label="Pour approfondir"><div class="sidebar-label">Pour approfondir &amp; dépôts associés</div><div class="related-grid"><a class="related-chip" data-accent="fundamentals" href="guide-system-design.html"><span class="chip-type">GUIDE · Fondamentaux</span><strong>System Design &amp; systèmes distribués</strong></a><a class="related-chip" data-accent="stack" href="guide-java-spring.html"><span class="chip-type">GUIDE · Stacks</span><strong>Java &amp; Spring Boot en production</strong></a><a class="related-chip" data-accent="architecture" href="guide-data.html"><span class="chip-type">GUIDE · Architecture</span><strong>Données, SQL &amp; événements</strong></a><a class="related-chip" data-accent="craft" href="rule-09-java.html"><span class="chip-type">RÈGLE 09</span><strong>Backend Java maîtrisé</strong></a><a class="related-chip" data-accent="architecture" href="rule-14-resilience.html"><span class="chip-type">RÈGLE 14</span><strong>Résilience explicite</strong></a><a class="related-chip" data-accent="stack" href="https://github.com/soleanos/java-spring-kafka-dev-kit" target="_blank" rel="noopener noreferrer"><span class="chip-type">GITHUB ↗ · Java · Spring Boot · Kafka · Mise</span><strong>Java / Spring Boot / Kafka Dev Kit</strong></a></div></section><nav class="pager" aria-label="Navigation séquentielle"><a class="pager-link prev" href="guide-networking-web.html"><small>← Précédent</small><strong>Réseau, DNS, TLS &amp; HTTP moderne</strong></a><a class="pager-link next" href="guide-system-design.html"><small>Suivant →</small><strong>System Design &amp; systèmes distribués</strong></a></nav></article><aside class="toc" aria-label="Sommaire"><div class="sidebar-label">Sur cette page</div><a href="#concurrence-n-est-pas-parallelisme">Concurrence n&#x27;est pas parallélisme</a><a href="#comparatif-des-modeles-d-execution">Comparatif des modèles d&#x27;exécution</a><a href="#dangers-classiques-et-comment-les-prevenir">Dangers classiques et comment les prévenir</a><a href="#backpressure-et-gestion-des-taches-asynchrones">Backpressure et gestion des tâches asynchrones</a></aside></div></main><footer class="footer"><div class="wrap"><span>ENGINEERING ATLAS / Référentiel d’ingénierie logicielle · 2026</span><span><a href="library.html">Bibliothèque</a> · <a href="rules.html">Règles d’or</a> · <a href="assets.html">Projets &amp; kits</a> · <a href="https://github.com/soleanos" target="_blank" rel="noopener noreferrer">GitHub @soleanos ↗</a> · <a href="#main">Haut de page ↑</a></span></div></footer><dialog class="search-dialog" id="search-dialog" aria-labelledby="search-query"><div class="search-head"><span class="search-glyph" aria-hidden="true">⌕</span><input id="search-query" type="search" placeholder="Big-O, CAP, SOLID, OpenAPI, Kafka, OIDC…" aria-label="Rechercher dans les fiches" autocomplete="off"><button type="button" class="control" id="close-search" aria-label="Fermer la recherche">Esc</button></div><div class="search-results" id="search-results" aria-live="polite"></div><div class="search-foot"><span>↑↓ naviguer</span><span>↵ ouvrir</span><span>Esc fermer</span></div></dialog></body></html>
