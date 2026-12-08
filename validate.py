@@ -70,6 +70,16 @@ def main() -> int:
     if (ROOT / "assets" / "downloads").exists():
         errors.append("docs/assets/downloads should not exist in published output")
 
+    css_path = ROOT / "assets" / "site.css"
+    if not css_path.is_file():
+        errors.append("docs/assets/site.css is missing")
+    else:
+        css_text = css_path.read_text(encoding="utf-8")
+        for font_rel in re.findall(r'url\(["\']?(fonts/[^"\')]+)["\']?\)', css_text):
+            font_file = ROOT / "assets" / font_rel
+            if not font_file.is_file() or font_file.stat().st_size == 0:
+                errors.append(f"docs/assets/site.css: missing or empty font '{font_rel}'")
+
     pages: dict[Path, tuple[PageInspector, str]] = {}
     for html_path in sorted(ROOT.glob("*.html")):
         content = html_path.read_text(encoding="utf-8")

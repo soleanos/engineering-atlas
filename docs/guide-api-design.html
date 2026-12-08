@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Concevoir des contrats durables, idempotents, prévisibles et simples à consommer."><meta name="theme-color" content="#070b14"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>API REST &amp; Contract First · Engineering Atlas</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/search-index.js"></script><script defer src="assets/site.js"></script></head><body><a class="skip" href="#main">Aller au contenu</a><header class="top"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">EA</span><span class="brand-name">Engineering Atlas<small>Software Engineering · Knowledge Base</small></span></a><nav class="topnav" id="topnav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="rules.html">Règles d’or</a><a href="library.html" aria-current="page">Bibliothèque</a><a href="assets.html">Mes assets</a><a href="about.html">Approche</a></nav><div class="controls"><button type="button" class="control search-trigger" data-search aria-label="Rechercher">⌕ <span class="search-label">Rechercher…</span><kbd>Ctrl K</kbd></button><button type="button" class="control icon-btn" id="theme" aria-label="Changer le thème">☀</button><button type="button" class="control mobile-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="topnav">☰</button></div></header><progress class="read-progress" id="read-progress" value="0" max="100" aria-hidden="true"></progress><main id="main"><div class="article-layout"><aside class="sidebar" aria-label="Navigation des guides"><div class="sidebar-label">Navigation</div><a href="library.html">← Tous les guides</a><a href="rules.html">← Toutes les règles</a><div class="sidebar-label">Fondamentaux CS</div><a href="guide-algorithms-structures.html">Algorithmique &amp; structures de données</a><a href="guide-networking-web.html">Réseau, DNS, TLS &amp; HTTP moderne</a><a href="guide-concurrency.html">Concurrence, parallélisme &amp; async</a><a href="guide-system-design.html">System Design &amp; systèmes distribués</a><div class="sidebar-label">Architecture</div><a href="guide-clean-architecture.html">Clean Architecture &amp; hexagonale</a><a href="guide-patterns.html">Design patterns (GoF &amp; distribués)</a><a href="guide-api-design.html" aria-current="page">API REST &amp; Contract First</a><a href="guide-data.html">Données, SQL &amp; événements</a><div class="sidebar-label">Clean Code &amp; Craft</div><a href="guide-clean-code.html">Clean Code, SOLID &amp; dette technique</a><a href="guide-conventions.html">Conventions, Git &amp; documentation vivante</a><div class="sidebar-label">Stacks techniques</div><a href="guide-java-spring.html">Java &amp; Spring Boot en production</a><a href="guide-frontend.html">Angular &amp; qualité frontend</a><a href="guide-graphql-bff.html">BFF, GraphQL &amp; fédération</a><div class="sidebar-label">Qualité &amp; Tests</div><a href="guide-testing.html">Quality engineering &amp; stratégie de test</a><a href="guide-nfr.html">Exigences non fonctionnelles (NFR &amp; SLO)</a><a href="guide-code-review.html">Code review &amp; Pull Requests</a><a href="guide-digital-quality.html">Évaluation de la qualité numérique</a><div class="sidebar-label">DevSecOps &amp; Sécurité</div><a href="guide-cicd.html">CI/CD, GitOps &amp; DevSecOps</a><a href="guide-security.html">Sécurité applicative &amp; supply chain</a><div class="sidebar-label">Exploitation &amp; SRE</div><a href="guide-observability.html">Observabilité, SRE &amp; incidents</a><div class="sidebar-label">Leadership &amp; IA</div><a href="guide-project-framing.html">Cadrage, C4, DoR &amp; conception technique</a><a href="guide-leadership.html">Posture Tech Lead &amp; arbitrages</a><a href="guide-agentic.html">Engineering agentique &amp; IA maîtrisée</a></aside><article class="article" data-accent="architecture"><div class="breadcrumbs"><a href="index.html">Accueil</a> / <a href="library.html">Bibliothèque</a> / Architecture</div><span class="eyebrow">◇ Architecture</span><h1>API REST &amp; Contract First</h1><p class="lead">Concevoir des contrats durables, idempotents, prévisibles et simples à consommer.</p><div class="article-meta"><span class="tag">Synthèse ingénieur</span><span class="tag">2 min de lecture</span><span class="tag">Schéma dédié</span></div><figure class="diagram" data-diagram="api-design" data-accent="architecture"><div class="diagram-bar"><span>◉ &nbsp; CYCLE DE VIE / CONTRACT FIRST</span><span class="diagram-id">API-DESIGN</span></div><div class="diagram-canvas"><svg viewBox="0 0 640 285" role="img" aria-labelledby="diag-api-design-title diag-api-design-desc"><title id="diag-api-design-title">Cycle de vie Contract First d'une API REST</title><desc id="diag-api-design-desc">Pipeline en cinq étapes d'OpenAPI vers le mock, les tests de contrat, le diff de compatibilité et la dépréciation maîtrisée.</desc><g stroke="var(--accent)" stroke-width="1.6" fill="none">
+<!doctype html><html lang="fr" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Concevoir des interfaces HTTP stables, idempotentes et cohérentes pour leurs consommateurs."><meta name="theme-color" content="#ffffff"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Conception d’API REST &amp; contrats · Engineering Atlas</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/search-index.js"></script><script defer src="assets/site.js"></script></head><body><a class="skip" href="#main">Aller au contenu</a><header class="top"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">EA</span><span class="brand-name">Engineering Atlas</span></a><nav class="topnav" id="topnav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="rules.html">Règles d’or</a><a href="library.html" aria-current="page">Bibliothèque</a><a href="assets.html">Mes assets</a><a href="about.html">Approche</a></nav><div class="controls"><button type="button" class="control search-trigger" data-search aria-label="Rechercher">⌕ <span class="search-label">Rechercher</span><kbd>Ctrl K</kbd></button><button type="button" class="control icon-btn" id="theme" aria-label="Activer le thème sombre">◐</button><button type="button" class="control mobile-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="topnav">☰</button></div></header><progress class="read-progress" id="read-progress" value="0" max="100" aria-hidden="true"></progress><main id="main"><div class="article-layout"><aside class="sidebar" aria-label="Navigation des guides"><div class="sidebar-label">Navigation</div><a href="library.html">← Tous les guides</a><a href="rules.html">← Toutes les règles</a><div class="sidebar-label">Fondamentaux informatiques</div><a href="guide-algorithms-structures.html">Algorithmique &amp; structures de données</a><a href="guide-networking-web.html">Réseau, protocoles web &amp; HTTP</a><a href="guide-concurrency.html">Concurrence, parallélisme &amp; asynchrone</a><a href="guide-system-design.html">Conception système &amp; montée en charge</a><div class="sidebar-label">Architecture</div><a href="guide-clean-architecture.html">Architecture propre &amp; hexagonale</a><a href="guide-patterns.html">Patrons de conception &amp; architectures distribuées</a><a href="guide-api-design.html" aria-current="page">Conception d’API REST &amp; contrats</a><a href="guide-data.html">Données, SQL &amp; événements</a><div class="sidebar-label">Clean Code &amp; bonnes pratiques</div><a href="guide-clean-code.html">Code propre, principes SOLID &amp; dette technique</a><a href="guide-conventions.html">Conventions, Git &amp; documentation vivante</a><div class="sidebar-label">Stacks techniques</div><a href="guide-java-spring.html">Java &amp; Spring Boot en production</a><a href="guide-frontend.html">Angular &amp; qualité frontend</a><a href="guide-graphql-bff.html">Passerelles d’API, GraphQL &amp; fédération</a><div class="sidebar-label">Qualité &amp; Tests</div><a href="guide-testing.html">Qualité logicielle &amp; stratégie de test</a><a href="guide-nfr.html">Exigences de performance &amp; disponibilité</a><a href="guide-code-review.html">Revue de code &amp; Pull Requests</a><a href="guide-digital-quality.html">Évaluation de la qualité numérique</a><div class="sidebar-label">Livraison &amp; Sécurité</div><a href="guide-cicd.html">Intégration continue, déploiement &amp; sécurité</a><a href="guide-security.html">Sécurité applicative &amp; chaîne logicielle</a><div class="sidebar-label">Exploitation &amp; fiabilité</div><a href="guide-observability.html">Observabilité, fiabilité &amp; gestion d’incidents</a><div class="sidebar-label">Leadership &amp; IA</div><a href="guide-project-framing.html">Cadrage projet &amp; conception technique</a><a href="guide-leadership.html">Posture Tech Lead &amp; arbitrages</a><a href="guide-agentic.html">Ingénierie assistée par IA &amp; agents</a></aside><article class="article" data-accent="architecture"><div class="breadcrumbs"><a href="index.html">Accueil</a> / <a href="library.html">Bibliothèque</a> / Architecture</div><span class="eyebrow">◇ Architecture</span><h1>Conception d’API REST &amp; contrats</h1><p class="lead">Concevoir des interfaces HTTP stables, idempotentes et cohérentes pour leurs consommateurs.</p><div class="article-meta"><span class="tag">Synthèse ingénieur</span><span class="tag">2 min de lecture</span><span class="tag">Schéma dédié</span></div><figure class="diagram" data-diagram="api-design" data-accent="architecture"><div class="diagram-bar"><span>◉ &nbsp; CYCLE DE VIE / CONTRACT FIRST</span><span class="diagram-id">API-DESIGN</span></div><div class="diagram-canvas"><svg viewBox="0 0 640 285" role="img" aria-labelledby="diag-api-design-title diag-api-design-desc"><title id="diag-api-design-title">Cycle de vie Contract First d'une API REST</title><desc id="diag-api-design-desc">Pipeline en cinq étapes d'OpenAPI vers le mock, les tests de contrat, le diff de compatibilité et la dépréciation maîtrisée.</desc><g stroke="var(--accent)" stroke-width="1.6" fill="none">
   <path d="M126 78 H154 M262 78 H290 M398 78 H426 M534 78 H562"/>
   <path d="M562 110 V146 H74 V178" stroke="var(--line)" stroke-dasharray="4 4"/>
 </g>
@@ -39,16 +39,16 @@
   <text x="328" y="44" font-size="10" fill="var(--muted)">• type, title, status, detail, instance</text>
   <text x="328" y="61" font-size="10" fill="var(--muted)">• trace_id corrélé sans stack trace</text>
   <text x="328" y="78" font-size="10" fill="var(--muted)">• Changements additifs avant /v2</text>
-</g></svg></div><figcaption class="diagram-caption"><span>De la spécification OpenAPI à l&#x27;évolution sans rupture</span><span class="diagram-sub">OPENAPI SPEC → MOCK PARALLÈLE → TESTS DE CONTRAT → DIFF &amp; VERSIONING</span></figcaption></figure><div class="prose"><h2 id="modelisation-orientee-ressources">Modélisation orientée ressources</h2>
-<p>Une API représente des ressources métier stables (<code>/orders</code>, <code>/orders/{id}/cancellations</code>), pas le miroir des tables SQL ni des verbes RPC (<code>/createOrderV2</code>).</p>
+</g></svg></div><figcaption class="diagram-caption"><span>De la spécification OpenAPI à l&#x27;évolution sans rupture</span><span class="diagram-sub">OPENAPI SPEC → MOCK PARALLÈLE → TESTS DE CONTRAT → DIFF &amp; VERSIONING</span></figcaption></figure><div class="prose"><h2 id="modeliser-par-ressources-metier">Modéliser par ressources métier</h2>
+<p>Une API REST expose des <strong>ressources métier</strong> stables (<code>/orders</code>, <code>/orders/{id}/cancellations</code>), plutôt que le miroir des tables SQL ou des verbes d'action (<code>/createOrderV2</code>).</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau défilant"><table>
 <thead>
 <tr>
   <th>Méthode</th>
-  <th>Rôle</th>
-  <th>Sûre</th>
-  <th>Idempotente</th>
-  <th>Codes usuels</th>
+  <th>Usage</th>
+  <th>Sûre (lecture seule)</th>
+  <th>Idempotente (rejouer = même effet)</th>
+  <th>Codes courants</th>
 </tr>
 </thead>
 <tbody>
@@ -61,9 +61,9 @@
 </tr>
 <tr>
   <td><code>POST</code></td>
-  <td>Créer ou déclencher une action non idempotente</td>
+  <td>Créer ou déclencher un traitement</td>
   <td>Non</td>
-  <td>Non (sauf clé)</td>
+  <td>Non (sauf clé dédiée)</td>
   <td><code>201</code> + <code>Location</code>, <code>202</code>, <code>400</code>, <code>409</code></td>
 </tr>
 <tr>
@@ -75,7 +75,7 @@
 </tr>
 <tr>
   <td><code>PATCH</code></td>
-  <td>Modifier partiellement (Merge/JSON Patch)</td>
+  <td>Modifier partiellement</td>
   <td>Non</td>
   <td>Selon contrat</td>
   <td><code>200</code>, <code>204</code>, <code>409</code>, <code>422</code></td>
@@ -89,28 +89,28 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="erreurs-standardisees-rfc-9457">Erreurs standardisées (RFC 9457)</h2>
-<p>Un format d'erreur uniforme évite à chaque client de coder des parseurs spécifiques et masque les détails internes sensibles.</p>
+<h2 id="standardiser-les-erreurs-rfc-9457">Standardiser les erreurs (RFC 9457)</h2>
+<p>Utiliser un format d'erreur uniforme sur toute l'API simplifie l'intégration côté client et évite d'exposer des détails internes. L'identifiant <code>traceId</code> facilite la corrélation avec les journaux serveur.</p>
 <div class="code-block" data-lang="JSON"><div class="code-head"><span class="code-lang">JSON</span></div><pre><code class="language-json">{
   &quot;type&quot;: &quot;https://api.example.com/problems/order-already-shipped&quot;,
-  &quot;title&quot;: &quot;Order modification rejected&quot;,
+  &quot;title&quot;: &quot;Modification refusée&quot;,
   &quot;status&quot;: 409,
-  &quot;detail&quot;: &quot;Order 123 cannot be cancelled after shipment.&quot;,
+  &quot;detail&quot;: &quot;La commande 123 est déjà expédiée et ne peut plus être annulée.&quot;,
   &quot;instance&quot;: &quot;/v1/orders/123&quot;,
   &quot;traceId&quot;: &quot;4bf92f3577b34da6a3ce929d0e0e4736&quot;
 }
 </code></pre></div>
 <h2 id="concurrence-idempotence-et-pagination">Concurrence, idempotence et pagination</h2>
 <ul>
-<li><strong>Idempotence des écritures (<code>POST</code>)</strong> : accepter un en-tête <code>Idempotency-Key</code> (UUID client) stocké avec l'empreinte de la requête et le résultat retourné pendant une fenêtre bornée (ex. 24 h) pour absorber les rejeux réseau sans créer de doublon.</li>
-<li><strong>Verrouillage optimiste HTTP</strong> : retourner <code>ETag</code> en lecture et exiger <code>If-Match</code> en modification ; renvoyer <code>412 Precondition Failed</code> si un tiers a modifié la ressource entre-temps.</li>
-<li><strong>Pagination</strong> : privilégier la <strong>pagination par curseur</strong> (<code>?cursor=...&amp;limit=50</code>) sur les flux vivants ou volumineux pour éviter décalages et requêtes <code>OFFSET</code> lentes.</li>
+<li><strong>Idempotence des créations (<code>POST</code>)</strong> : si le réseau coupe juste après un paiement, le client risque de réessayer. L'en-tête <code>Idempotency-Key</code> (un UUID fourni par le client) permet de reconnaître le rejeu et de renvoyer la réponse initiale sans doubler l'opération.</li>
+<li><strong>Verrouillage optimiste HTTP</strong> : renvoyer un <code>ETag</code> en lecture et exiger <code>If-Match</code> lors de la mise à jour ; retourner <code>412 Precondition Failed</code> si la ressource a changé entre-temps.</li>
+<li><strong>Pagination par curseur</strong> (<code>?cursor=...&amp;limit=50</code>) : sur des listes fréquemment modifiées, le curseur évite les doublons ou omissions entre deux pages, contrairement aux décalages <code>OFFSET</code>.</li>
 </ul>
-<h2 id="compatibilite-et-evolution-sans-rupture">Compatibilité et évolution sans rupture</h2>
+<h2 id="evoluer-sans-rupture">Évoluer sans rupture</h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau défilant"><table>
 <thead>
 <tr>
-  <th>Changement</th>
+  <th>Modification</th>
   <th>Impact client</th>
   <th>Recommandation</th>
 </tr>
@@ -118,25 +118,25 @@
 <tbody>
 <tr>
   <td>Ajouter un champ optionnel en réponse</td>
-  <td>Sûr (si clients tolérants)</td>
-  <td>Recommandé</td>
+  <td>Compatible</td>
+  <td>Pratique recommandée</td>
 </tr>
 <tr>
-  <td>Ajouter un champ <strong>obligatoire</strong> en requête</td>
+  <td>Ajouter un champ <strong>obligatoire</strong> en entrée</td>
   <td><strong>Rupture</strong></td>
-  <td>Rendre optionnel avec défaut ou versionner</td>
+  <td>Rendre optionnel avec valeur par défaut ou créer <code>/v2</code></td>
 </tr>
 <tr>
   <td>Supprimer ou renommer un champ</td>
   <td><strong>Rupture</strong></td>
-  <td>Déprécier d'abord (<code>Sunset</code>), mesurer, puis retirer</td>
+  <td>Déprécier (<code>Sunset</code>), mesurer le trafic, puis retirer</td>
 </tr>
 <tr>
-  <td>Ajouter une valeur d'enum en réponse</td>
-  <td><strong>Risque rupture</strong></td>
-  <td>Prévoir valeur <code>UNKNOWN</code> / fallback côté client</td>
+  <td>Ajouter une valeur dans un <code>enum</code></td>
+  <td><strong>Risque de rupture</strong></td>
+  <td>Prévoir un traitement par défaut côté client</td>
 </tr>
 </tbody>
 </table></div>
 <div class="callout callout-ref"><span class="callout-badge">↗ RÉFÉRENCES</span><div class="callout-body"><p><a href="https://spec.openapis.org/">OpenAPI 3.1</a>, <a href="https://www.rfc-editor.org/rfc/rfc9110">RFC 9110 HTTP Semantics</a>, <a href="https://www.rfc-editor.org/rfc/rfc9457">RFC 9457 Problem Details</a>.</p></div></div>
-</div><section class="related-box" aria-label="Pour approfondir"><div class="sidebar-label">Pour approfondir &amp; dépôts associés</div><div class="related-grid"><a class="related-chip" data-accent="fundamentals" href="guide-networking-web.html"><span class="chip-type">GUIDE · Fondamentaux</span><strong>Réseau, DNS, TLS &amp; HTTP moderne</strong></a><a class="related-chip" data-accent="stack" href="guide-graphql-bff.html"><span class="chip-type">GUIDE · Stacks</span><strong>BFF, GraphQL &amp; fédération</strong></a><a class="related-chip" data-accent="delivery" href="guide-security.html"><span class="chip-type">GUIDE · DevSecOps</span><strong>Sécurité applicative &amp; supply chain</strong></a><a class="related-chip" data-accent="architecture" href="rule-03-contract.html"><span class="chip-type">RÈGLE 03</span><strong>Contract First</strong></a><a class="related-chip" data-accent="architecture" href="rule-04-versioning.html"><span class="chip-type">RÈGLE 04</span><strong>Compatibilité et versioning</strong></a></div></section><nav class="pager" aria-label="Navigation séquentielle"><a class="pager-link prev" href="guide-patterns.html"><small>← Précédent</small><strong>Design patterns (GoF &amp; distribués)</strong></a><a class="pager-link next" href="guide-data.html"><small>Suivant →</small><strong>Données, SQL &amp; événements</strong></a></nav></article><aside class="toc" aria-label="Sommaire"><div class="sidebar-label">Sur cette page</div><a href="#modelisation-orientee-ressources">Modélisation orientée ressources</a><a href="#erreurs-standardisees-rfc-9457">Erreurs standardisées (RFC 9457)</a><a href="#concurrence-idempotence-et-pagination">Concurrence, idempotence et pagination</a><a href="#compatibilite-et-evolution-sans-rupture">Compatibilité et évolution sans rupture</a></aside></div></main><footer class="footer"><div class="wrap"><span>ENGINEERING ATLAS / Référentiel d’ingénierie logicielle · 2026</span><span><a href="library.html">Bibliothèque</a> · <a href="rules.html">Règles d’or</a> · <a href="assets.html">Projets &amp; kits</a> · <a href="https://github.com/soleanos" target="_blank" rel="noopener noreferrer">GitHub @soleanos ↗</a> · <a href="#main">Haut de page ↑</a></span></div></footer><dialog class="search-dialog" id="search-dialog" aria-labelledby="search-query"><div class="search-head"><span class="search-glyph" aria-hidden="true">⌕</span><input id="search-query" type="search" placeholder="Big-O, CAP, SOLID, OpenAPI, Kafka, OIDC…" aria-label="Rechercher dans les fiches" autocomplete="off"><button type="button" class="control" id="close-search" aria-label="Fermer la recherche">Esc</button></div><div class="search-results" id="search-results" aria-live="polite"></div><div class="search-foot"><span>↑↓ naviguer</span><span>↵ ouvrir</span><span>Esc fermer</span></div></dialog></body></html>
+</div><section class="related-box" aria-label="Pour approfondir"><div class="sidebar-label">Pour approfondir &amp; dépôts associés</div><div class="related-grid"><a class="related-chip" data-accent="fundamentals" href="guide-networking-web.html"><span class="chip-type">GUIDE · Fondamentaux</span><strong>Réseau, protocoles web &amp; HTTP</strong></a><a class="related-chip" data-accent="stack" href="guide-graphql-bff.html"><span class="chip-type">GUIDE · Stacks</span><strong>Passerelles d’API, GraphQL &amp; fédération</strong></a><a class="related-chip" data-accent="delivery" href="guide-security.html"><span class="chip-type">GUIDE · Livraison</span><strong>Sécurité applicative &amp; chaîne logicielle</strong></a><a class="related-chip" data-accent="architecture" href="rule-03-contract.html"><span class="chip-type">RÈGLE 03</span><strong>Définir le contrat d’API avant le code</strong></a><a class="related-chip" data-accent="architecture" href="rule-04-versioning.html"><span class="chip-type">RÈGLE 04</span><strong>Compatibilité et versioning</strong></a></div></section><nav class="pager" aria-label="Navigation séquentielle"><a class="pager-link prev" href="guide-patterns.html"><small>← Précédent</small><strong>Patrons de conception &amp; architectures distribuées</strong></a><a class="pager-link next" href="guide-data.html"><small>Suivant →</small><strong>Données, SQL &amp; événements</strong></a></nav></article><aside class="toc" aria-label="Sommaire"><div class="sidebar-label">Sur cette page</div><a href="#modeliser-par-ressources-metier">Modéliser par ressources métier</a><a href="#standardiser-les-erreurs-rfc-9457">Standardiser les erreurs (RFC 9457)</a><a href="#concurrence-idempotence-et-pagination">Concurrence, idempotence et pagination</a><a href="#evoluer-sans-rupture">Évoluer sans rupture</a></aside></div></main><footer class="footer"><div class="wrap"><span>ENGINEERING ATLAS / Référentiel d’ingénierie logicielle · 2026</span><span><a href="library.html">Bibliothèque</a> · <a href="rules.html">Règles d’or</a> · <a href="assets.html">Projets &amp; kits</a> · <a href="https://github.com/soleanos" target="_blank" rel="noopener noreferrer">GitHub @soleanos ↗</a> · <a href="#main">Haut de page ↑</a></span></div></footer><dialog class="search-dialog" id="search-dialog" aria-labelledby="search-query"><div class="search-head"><span class="search-glyph" aria-hidden="true">⌕</span><input id="search-query" type="search" placeholder="Big-O, CAP, SOLID, OpenAPI, Kafka, OIDC…" aria-label="Rechercher dans les fiches" autocomplete="off"><button type="button" class="control" id="close-search" aria-label="Fermer la recherche">Esc</button></div><div class="search-results" id="search-results" aria-live="polite"></div><div class="search-foot"><span>↑↓ naviguer</span><span>↵ ouvrir</span><span>Esc fermer</span></div></dialog></body></html>

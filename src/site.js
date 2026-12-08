@@ -8,14 +8,14 @@
   function updateTheme(theme) {
     root.dataset.theme = theme;
     if (themeBtn) {
-      themeBtn.textContent = theme === 'light' ? '◐' : '☀';
+      themeBtn.textContent = theme === 'dark' ? '☀' : '◐';
       themeBtn.setAttribute(
         'aria-label',
-        theme === 'light' ? 'Activer le thème sombre' : 'Activer le thème clair'
+        theme === 'dark' ? 'Activer le thème clair' : 'Activer le thème sombre'
       );
     }
     if (themeMeta) {
-      themeMeta.setAttribute('content', theme === 'light' ? '#f6f8fc' : '#070b14');
+      themeMeta.setAttribute('content', theme === 'dark' ? '#09090b' : '#ffffff');
     }
     try {
       localStorage.setItem('atlas-theme', theme);
@@ -26,11 +26,41 @@
   try {
     savedTheme = localStorage.getItem('atlas-theme');
   } catch {}
-  updateTheme(savedTheme === 'light' ? 'light' : 'dark');
+  updateTheme(savedTheme === 'dark' ? 'dark' : 'light');
 
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
-      updateTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
+      updateTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  // Apparition douce des blocs au défilement (uniquement ceux hors écran)
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    root.classList.add('js');
+    const targets = document.querySelectorAll(
+      '.section-head, .index-row, .feature-lead, .feature-stack > *, .ledger-row, .rules-ledger-aside, .card, .kits-strip > *, .quote-band, .article .diagram'
+    );
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+            const el = entry.target;
+            setTimeout(() => {
+              el.classList.remove('reveal', 'is-visible', 'reveal-d0', 'reveal-d1', 'reveal-d2', 'reveal-d3');
+            }, 1000);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+    );
+    const viewH = window.innerHeight;
+    targets.forEach((el, i) => {
+      if (el.getBoundingClientRect().top < viewH) return;
+      el.classList.add('reveal', `reveal-d${i % 4}`);
+      revealObserver.observe(el);
     });
   }
 

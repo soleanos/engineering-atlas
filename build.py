@@ -43,7 +43,7 @@ PROJECTS = [
         "accent": "architecture",
         "icon": "◇",
         "url": "https://github.com/soleanos/java-springboot-pom-parent",
-        "desc": "POM parent Maven réutilisable centralisant gestion des versions, plugins qualité et applications de démonstration autonomes.",
+        "desc": "POM parent Maven centralisant les versions (Bill of Materials), les plugins qualité et deux services de démonstration.",
     },
     {
         "key": "tech-debt-agent-kit",
@@ -53,17 +53,17 @@ PROJECTS = [
         "accent": "leadership",
         "icon": "◎",
         "url": "https://github.com/soleanos/tech-debt-agent-kit",
-        "desc": "Agents et skills pour auditer la dette technique frontend/API par preuves et produire un plan de remédiation chiffré.",
+        "desc": "Agents et compétences spécialisées (skills) pour auditer la dette technique par preuves et bâtir un plan de remédiation chiffré.",
     },
     {
         "key": "mcp-server",
-        "title": "MCP Server — Prompts & Contextes",
+        "title": "Serveur de prompts & contextes IA (MCP)",
         "group": "kit",
-        "stack": "MCP · AI Engineering",
+        "stack": "Model Context Protocol · IA",
         "accent": "craft",
         "icon": "{ }",
         "url": "https://github.com/soleanos/mcp-server",
-        "desc": "Serveur Model Context Protocol exposant des prompts et contextes techniques réutilisables dans les workflows IA.",
+        "desc": "Serveur MCP (Model Context Protocol) exposant des prompts et contextes techniques réutilisables pour vos workflows IA.",
     },
     {
         "key": "engineering-atlas",
@@ -224,11 +224,11 @@ def page_shell(title: str, desc: str, active: str, body: str, progress: bool = F
         else ""
     )
     return (
-        f'<!doctype html><html lang="fr" data-theme="dark"><head>'
+        f'<!doctype html><html lang="fr" data-theme="light"><head>'
         f'<meta charset="utf-8">'
         f'<meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<meta name="description" content="{E(desc, quote=True)}">'
-        f'<meta name="theme-color" content="#070b14">'
+        f'<meta name="theme-color" content="#ffffff">'
         f'<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; style-src \'self\'; img-src \'self\' data:; connect-src \'self\'; object-src \'none\'; base-uri \'none\'; form-action \'none\'">'
         f"<title>{E(title)} · Engineering Atlas</title>"
         f'<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">'
@@ -240,13 +240,13 @@ def page_shell(title: str, desc: str, active: str, body: str, progress: bool = F
         f'<header class="top">'
         f'<a class="brand" href="index.html">'
         f'<span class="brand-mark" aria-hidden="true">EA</span>'
-        f'<span class="brand-name">Engineering Atlas<small>Software Engineering · Knowledge Base</small></span>'
+        f'<span class="brand-name">Engineering Atlas</span>'
         f"</a>"
         f'<nav class="topnav" id="topnav" aria-label="Navigation principale">{nav}</nav>'
         f'<div class="controls">'
         f'<button type="button" class="control search-trigger" data-search aria-label="Rechercher">'
-        f'⌕ <span class="search-label">Rechercher…</span><kbd>Ctrl K</kbd></button>'
-        f'<button type="button" class="control icon-btn" id="theme" aria-label="Changer le thème">☀</button>'
+        f'⌕ <span class="search-label">Rechercher</span><kbd>Ctrl K</kbd></button>'
+        f'<button type="button" class="control icon-btn" id="theme" aria-label="Activer le thème sombre">◐</button>'
         f'<button type="button" class="control mobile-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="topnav">☰</button>'
         f"</div></header>"
         f"{progress_bar}"
@@ -337,7 +337,7 @@ def pagehead(kicker: str, title: str, desc: str) -> str:
 def sectionhead(kicker: str, title: str, desc: str, href: str = "", label: str = "") -> str:
     cta = f'<a class="section-link" href="{href}">{E(label)} →</a>' if href else ""
     return (
-        f'<div class="section-head"><div><span class="eyebrow">{E(kicker)}</span>'
+        f'<div class="section-head"><div><span class="kicker">{E(kicker)}</span>'
         f"<h2>{E(title)}</h2><p>{E(desc)}</p></div>{cta}</div>"
     )
 
@@ -403,19 +403,6 @@ def build_pager(prev_item: tuple[str, str] | None, next_item: tuple[str, str] | 
         else '<span class="pager-spacer"></span>'
     )
     return f'<nav class="pager" aria-label="Navigation séquentielle">{prev_html}{next_html}</nav>'
-
-
-def render_domain_tile(key: str, meta: dict[str, str]) -> str:
-    count = sum(1 for g in GUIDES if g[1] == key)
-    suffix = "s" if count > 1 else ""
-    return (
-        f'<a class="domain-tile" data-accent="{E(meta["accent"], quote=True)}" href="library.html?cat={E(key, quote=True)}">'
-        f'<div class="domain-top"><span class="card-icon" aria-hidden="true">{E(meta["icon"])}</span>'
-        f'<span class="domain-count">{count} guide{suffix}</span></div>'
-        f"<h3>{E(meta['label'])}</h3>"
-        f"<p>{E(meta['desc'])}</p>"
-        f"</a>"
-    )
 
 
 # 1. Génération des 22 Règles d'or
@@ -509,119 +496,123 @@ for idx, (slug, cat, title, summary, diagram_key, rel_rules, rel_guides, rel_rep
 
 
 # 3. Page d'accueil (index.html)
-featured_slugs = [
-    "system-design",
-    "algorithms-structures",
-    "clean-architecture",
-    "clean-code",
-    "cicd",
-    "observability",
-]
-featured_cards = "".join(
-    render_card(
-        urlg(g[0]),
-        g[1],
-        CATEGORIES[g[1]]["label"],
-        g[2],
-        g[3],
-        accent=CATEGORIES[g[1]]["accent"],
-        icon=CATEGORIES[g[1]]["icon"],
-        reading_time=max(2, round(len(g[8].split()) / 170)),
+def render_index_row(num_idx: int, key: str, meta: dict[str, str]) -> str:
+    count = sum(1 for g in GUIDES if g[1] == key)
+    suffix = "s" if count > 1 else ""
+    return (
+        f'<a class="index-row" data-accent="{E(meta["accent"], quote=True)}" href="library.html?cat={E(key, quote=True)}">'
+        f'<span class="domain-icon" aria-hidden="true">{E(meta["icon"])}</span>'
+        f'<div class="index-main"><div class="index-title-row"><span class="index-num">{num_idx:02d}</span><h3>{E(meta["label"])}</h3></div><p>{E(meta["desc"])}</p></div>'
+        f'<span class="index-meta">{count} guide{suffix} <span aria-hidden="true">→</span></span>'
+        f"</a>"
     )
-    for g in GUIDES
-    if g[0] in featured_slugs
+
+
+index_rows = "".join(
+    render_index_row(idx + 1, key, meta) for idx, (key, meta) in enumerate(CATEGORIES.items())
 )
 
-domain_tiles = "".join(render_domain_tile(key, meta) for key, meta in CATEGORIES.items())
-
-tracks_html = """<div class="tracks">
-<a class="track-card" data-accent="fundamentals" href="guide-system-design.html"><span class="track-step">PARCOURS 01</span><h3>Concevoir un système</h3><p>Algo &amp; complexité → Réseau &amp; HTTP → Concurrence → System Design &amp; Data.</p><span class="track-link">Commencer →</span></a>
-<a class="track-card" data-accent="craft" href="guide-clean-architecture.html"><span class="track-step">PARCOURS 02</span><h3>Coder proprement</h3><p>Architecture hexagonale → Patterns → Clean Code &amp; SOLID → Revue de code.</p><span class="track-link">Commencer →</span></a>
-<a class="track-card" data-accent="delivery" href="guide-security.html"><span class="track-step">PARCOURS 03</span><h3>Sécuriser &amp; livrer</h3><p>Sécurité applicative → Stratégie de test → CI/CD &amp; Supply Chain → NFR.</p><span class="track-link">Commencer →</span></a>
-<a class="track-card" data-accent="leadership" href="guide-observability.html"><span class="track-step">PARCOURS 04</span><h3>Exploiter &amp; piloter</h3><p>Observabilité OpenTelemetry → Cadrage &amp; ADR → Leadership → IA maîtrisée.</p><span class="track-link">Commencer →</span></a>
-</div>"""
-
-first_rules = "".join(
-    render_card(
-        urlr(r[0], r[1]),
-        r[3],
-        r[3],
-        r[2],
-        r[4],
-        accent=RULE_ACCENT.get(r[3], "quality"),
-        number=r[0],
-        label="Lire la règle",
+lead_guide = GUIDE_BY_SLUG["system-design"]
+lead_time = max(2, round(len(lead_guide[8].split()) / 170))
+secondary_slugs = ["algorithms-structures", "clean-architecture", "observability"]
+secondary_rows = ""
+for g_slug in secondary_slugs:
+    g = GUIDE_BY_SLUG[g_slug]
+    g_cat = CATEGORIES[g[1]]["label"]
+    g_time = max(2, round(len(g[8].split()) / 170))
+    secondary_rows += (
+        f'<a class="feature-item" href="{urlg(g[0])}">'
+        f'<div class="feature-item-meta"><span>{E(g_cat)}</span><span>{g_time} min</span></div>'
+        f"<h3>{E(g[2])}</h3>"
+        f"<p>{E(g[3])}</p>"
+        f"</a>"
     )
-    for r in RULES[:3]
+
+key_rule_nums = ["01", "02", "03", "07", "14"]
+ledger_rows = ""
+for r_num in key_rule_nums:
+    r = RULE_BY_NUM[r_num]
+    r_accent = RULE_ACCENT.get(r[3], "quality")
+    ledger_rows += (
+        f'<a class="ledger-row" data-accent="{E(r_accent, quote=True)}" href="{urlr(r[0], r[1])}">'
+        f'<span class="ledger-num">{E(r[0])}</span>'
+        f'<div class="ledger-body"><h3>{E(r[2])}</h3><p>{E(r[4])}</p></div>'
+        f'<span class="ledger-cat">{E(r[3])} →</span>'
+        f"</a>"
+    )
+
+kit_rows = "".join(
+    f'<a class="kit-row" href="{E(p["url"], quote=True)}" target="_blank" rel="noopener noreferrer">'
+    f'<div class="kit-head"><h3>{E(p["title"])}</h3><span>GitHub ↗</span></div>'
+    f'<p>{E(p["desc"])}</p>'
+    f'<span class="kit-stack">{E(p["stack"])}</span>'
+    f"</a>"
+    for p in PROJECTS
+    if p["group"] == "kit"
 )
 
 home_diagram = render_diagram("home", accent="architecture")
 
-home_body = f"""<section class="hero">
+home_body = f"""<section class="atlas-hero">
   <div class="wrap">
-    <div class="hero-inner">
-      <div>
-        <span class="eyebrow">Le condensé Software Engineer · Tech Lead</span>
-        <h1>Maîtriser les fondamentaux.<span>Décider avec méthode.</span></h1>
-        <p class="lead">Tout l’essentiel de l’ingénierie logicielle réuni en fiches denses et actionnables : algorithmique, systèmes distribués, architecture, craft, qualité, DevSecOps, exploitation et leadership.</p>
+    <div class="atlas-hero-grid">
+      <div class="atlas-hero-copy">
+        <h1>L’essentiel de l’ingénierie logicielle, clair et concret.</h1>
+        <p class="lead">Les bases, les schémas et les standards pour accompagner les ingénieurs logiciels de la conception jusqu’à la production : algorithmique, architecture, qualité du code, sécurité et exploitation.</p>
         <div class="actions">
-          <a class="btn primary" href="library.html">Explorer les {len(GUIDES)} guides ↗</a>
-          <a class="btn" href="rules.html">Les {len(RULES)} règles d’or →</a>
-          <a class="btn ghost" href="assets.html">Projets &amp; kits ({len(PROJECTS)})</a>
-        </div>
-        <div class="tags">
-          <span class="tag">SYSTEM DESIGN</span>
-          <span class="tag">CLEAN ARCHITECTURE</span>
-          <span class="tag">JAVA / ANGULAR</span>
-          <span class="tag">DEVSECOPS &amp; SRE</span>
-          <span class="tag">AI ENGINEERING</span>
+          <a class="btn primary" href="library.html">Ouvrir la bibliothèque</a>
+          <a class="btn" href="rules.html">Parcourir les {len(RULES)} règles d’or →</a>
         </div>
       </div>
-      {home_diagram}
-    </div>
-    <div class="stats">
-      <div class="stat"><strong>{len(RULES):02d}</strong><span>Règles d’or vérifiables</span></div>
-      <div class="stat"><strong>{len(GUIDES):02d}</strong><span>Guides synthétiques</span></div>
-      <div class="stat"><strong>{len(DIAGRAMS):02d}</strong><span>Schémas SVG uniques</span></div>
-      <div class="stat"><strong>{len(PROJECTS):02d}</strong><span>Projets &amp; kits GitHub</span></div>
+      <div class="atlas-hero-plate">
+        {home_diagram}
+      </div>
     </div>
   </div>
 </section>
 <div class="wrap">
   <section class="section">
-    {sectionhead("01 / Cartographie", "Les 8 domaines de l’ingénieur", "Accéder directement au domaine correspondant à votre question du moment.", "library.html", "Toute la bibliothèque")}
-    <div class="domains-grid">{domain_tiles}</div>
+    {sectionhead("01 · Sommaire de l’Atlas", "Huit domaines, de l’algorithme à la production", "Accédez directement au chapitre correspondant à votre besoin technique du moment.", "library.html", "Tous les guides")}
+    <div class="index-list">{index_rows}</div>
   </section>
   <section class="section">
-    {sectionhead("02 / Piliers", "Guides incontournables", "Les fiches les plus structurantes pour concevoir, coder et opérer un produit durable.", "library.html", "Voir les 23 guides")}
-    <div class="cards">{featured_cards}</div>
-  </section>
-  <section class="section">
-    {sectionhead("03 / Parcours", "Lire selon votre objectif", "Quatre fils conducteurs pour réviser un entretien, lancer un projet ou fiabiliser une production.")}
-    {tracks_html}
-  </section>
-  <section class="quote-band">
-    <div>
-      <span class="eyebrow">Philosophie d’ingénierie</span>
-      <h2>La qualité est une décision quotidienne.</h2>
-      <p>Une architecture utile réduit le coût du changement. Un bon Tech Lead rend son équipe autonome. Chaque principe doit se traduire par un choix concret et vérifiable.</p>
-    </div>
-    <div class="principles">
-      <div><strong>01</strong> Simplicité et clarté avant sophistication.</div>
-      <div><strong>02</strong> Des preuves mesurées plutôt que des intuitions.</div>
-      <div><strong>03</strong> Responsabilité de la conception jusqu’au run.</div>
+    {sectionhead("02 · Lectures essentielles", "Quatre fiches pour poser des bases solides", "Les synthèses fondamentales pour concevoir un système robuste, optimiser les traitements et piloter la production.", "library.html", "Explorer les 23 guides")}
+    <div class="editorial-split">
+      <a class="feature-lead" href="{urlg(lead_guide[0])}">
+        <div class="feature-lead-head"><span>Fiche repère · {E(CATEGORIES[lead_guide[1]]["label"])}</span><span>{lead_time} min</span></div>
+        <h3>{E(lead_guide[2])}</h3>
+        <p>{E(lead_guide[3])}</p>
+        <ul class="feature-points">
+          <li>Ordres de grandeur (mémoire vive, Redis, SQL, réseau)</li>
+          <li>Arbitrages CAP entre cohérence et disponibilité</li>
+          <li>Cache, réplicas de lecture et files de messages</li>
+        </ul>
+        <span class="feature-cta">Lire la fiche →</span>
+      </a>
+      <div class="feature-stack">{secondary_rows}</div>
     </div>
   </section>
   <section class="section">
-    {sectionhead("04 / Standards", "Premières règles d’or", "Chaque standard s’accompagne d’anti-patterns explicites et d’une preuve attendue.", "rules.html", "Voir les 22 règles")}
-    <div class="cards">{first_rules}</div>
+    <div class="rules-ledger">
+      <div class="rules-ledger-aside">
+        <span class="kicker">03 · Standards d’équipe</span>
+        <h2>{len(RULES)} règles d’or vérifiables</h2>
+        <p>Chaque standard précise le principe métier, les pièges classiques à éviter et la preuve attendue en revue de code ou en intégration continue.</p>
+        <a class="section-link" href="rules.html">Voir les {len(RULES)} règles →</a>
+      </div>
+      <div class="ledger-list">{ledger_rows}</div>
+    </div>
+  </section>
+  <section class="section">
+    {sectionhead("04 · Dépôts publics @soleanos", "Kits techniques prêts à cloner", "Des bases de travail réelles illustrant ces pratiques : socle Java / Kafka, modèle Maven parent, audit de dette et serveur de contextes IA.", "assets.html", "Tous les projets")}
+    <div class="kits-strip">{kit_rows}</div>
   </section>
 </div>"""
 
 write_page(
     "index.html",
     "Accueil",
-    "Engineering Atlas : le condensé complet pour Software Engineers — fondamentaux CS, architecture, qualité, DevSecOps, SRE et leadership.",
+    "Engineering Atlas : le référentiel essentiel du Software Engineer — fondamentaux, architecture, qualité, sécurité et exploitation.",
     "index.html",
     home_body,
 )
@@ -648,10 +639,10 @@ rules_cards = "".join(
 write_page(
     "rules.html",
     "Règles d’or",
-    "22 principes fondamentaux actionnables avec anti-patterns et preuves attendues.",
+    "22 standards pratiques d'ingénierie logicielle avec pièges courants et preuves attendues.",
     "rules.html",
-    f'<div class="wrap">{pagehead("Standards / 01", "Les 22 règles d’or", "Un socle actionnable pour construire des logiciels durables. Chaque règle précise quoi faire, quoi éviter et comment le prouver.")}'
-    f'<div class="notice">Chaque règle est autonome et pragmatique : adapter les seuils et modalités au niveau de risque, à la criticité du produit et à la maturité de l’équipe.</div>'
+    f'<div class="wrap">{pagehead("Standards / 01", "Les 22 règles d’or", "Un socle concret pour concevoir et livrer des logiciels durables. Chaque règle détaille les bons réflexes, les erreurs fréquentes et la preuve attendue.")}'
+    f'<div class="notice">Ces standards constituent des repères pragmatiques, jamais des dogmes : adaptez toujours les modalités au risque et à la maturité du produit.</div>'
     f'{render_filters(rule_filter_items, len(RULES), "règles")}'
     f'<div class="cards">{rules_cards}</div><div class="section"></div></div>',
 )
@@ -678,9 +669,9 @@ guide_cards = "".join(
 write_page(
     "library.html",
     "Bibliothèque",
-    "23 guides pratiques et condensés couvrant tout le spectre du Software Engineer.",
+    "23 guides synthétiques couvrant l'ensemble des compétences d'un ingénieur logiciel.",
     "library.html",
-    f'<div class="wrap">{pagehead("Knowledge Base / 02", "La bibliothèque", "23 fiches de synthèse haute densité avec schémas dédiés, tableaux de décision, pièges courants et exemples concrets.")}'
+    f'<div class="wrap">{pagehead("Bibliothèque / 02", "Les 23 guides pratiques", "Chaque fiche condense un sujet complet en quelques minutes : un schéma dédié, les arbitrages clés, des exemples commentés et les pièges à éviter.")}'
     f'{render_filters(guide_filter_items, len(GUIDES), "guides")}'
     f'<div class="cards">{guide_cards}</div><div class="section"></div></div>',
 )
@@ -694,7 +685,7 @@ more_github_card = (
     f'<div class="card-top"><span class="card-icon" aria-hidden="true">↗</span>'
     f'<span class="card-meta">GitHub · Profil public</span></div>'
     f"<h3>Tous les dépôts @soleanos</h3>"
-    f"<p>Explorer l’ensemble des expérimentations, POCs Java/Angular/TypeScript et outils publiés sur GitHub.</p>"
+    f"<p>Parcourir l’ensemble des projets, expérimentations Java/Angular/TypeScript et outils publiés sur GitHub.</p>"
     f'<div class="card-bottom"><span>Ouvrir GitHub</span><span aria-hidden="true">↗</span></div>'
     f"</a>"
 )
@@ -705,13 +696,13 @@ write_page(
     "Kits d'ingénierie réutilisables et projets open source publiés sur GitHub (@soleanos).",
     "assets.html",
     f"""<div class="wrap">
-  {pagehead("GitHub / 03", "Projets & kits d’ingénierie", "Les dépôts publics sur lesquels s’appuient ces pratiques : socles Java/Spring/Kafka, outillage agentique et projets open source.")}
+  {pagehead("GitHub / 03", "Projets & kits réutilisables", "Des dépôts concrets pour démarrer plus rapidement sans compromis sur la qualité : environnement local reproductible, POM parent Maven, audit de dette et serveur MCP.")}
   <section class="section">
-    {sectionhead("Starter Kits / 04", "Socles & kits réutilisables", "Outils et templates prêts à cloner pour démarrer proprement ou auditer une base de code.", GITHUB_PROFILE, "Profil @soleanos")}
+    {sectionhead("Starter Kits / 04", "Kits & socles techniques", "Des bases prêtes à cloner pour vos services Java, Spring et Kafka ou vos workflows assistés par IA.", GITHUB_PROFILE, "Profil @soleanos")}
     <div class="cards">{kits_html}</div>
   </section>
   <section class="section">
-    {sectionhead("Open Source / 02", "Projets & plateformes", "Applications et référentiels publics complémentaires à cette base de connaissances.")}
+    {sectionhead("Open Source / 02", "Projets & plateformes", "Les applications et référentiels publics associés à cette base de connaissances.")}
     <div class="cards">{projects_html}{more_github_card}</div>
   </section>
 </div>""",
@@ -722,29 +713,29 @@ write_page(
 write_page(
     "about.html",
     "Approche",
-    "Vision, méthode éditoriale et principes d'Engineering Atlas.",
+    "Intention éditoriale et méthode de lecture d'Engineering Atlas.",
     "about.html",
     f"""<div class="wrap">
-  {pagehead("Manifeste / 04", "Une ingénierie claire et responsable", "Engineering Atlas rassemble le socle essentiel du Software Engineer : comprendre le pourquoi, choisir les bons compromis et livrer avec confiance.")}
+  {pagehead("Approche / 04", "Aller à l’essentiel avec rigueur", "Engineering Atlas rassemble les connaissances fondamentales nécessaires à un ingénieur logiciel pour concevoir des systèmes fiables, éviter les écueils récurrents et collaborer efficacement.")}
   <section class="quote-band">
     <div>
       <span class="eyebrow">Intention éditoriale</span>
-      <h2>Condenser l’essentiel, sans dogme.</h2>
-      <p>Chaque fiche est conçue pour être lue en quelques minutes avant une conception, une revue de code, un incident ou un entretien technique.</p>
+      <h2>Comprendre le pourquoi avant d’appliquer la solution.</h2>
+      <p>Chaque fiche est calibrée pour une lecture rapide : suffisamment synthétique avant une revue ou un cadrage, suffisamment précise pour guider des décisions réelles.</p>
     </div>
     <div class="principles">
-      <div><strong>01</strong> Clarté : principes reliés aux décisions concrètes.</div>
-      <div><strong>02</strong> Pragmatisme : chaque choix assume ses coûts.</div>
-      <div><strong>03</strong> Autonomie : zéro dépendance externe, 100 % consultable hors ligne.</div>
+      <div><strong>01</strong> Simplicité d’abord : n’introduire de complexité que face à un besoin avéré.</div>
+      <div><strong>02</strong> Faits et mesures : privilégier les chiffres, exemples concrets et schémas clairs.</div>
+      <div><strong>03</strong> Responsabilité de bout en bout : de la conception jusqu’à l’exploitation en production.</div>
     </div>
   </section>
   <section class="section prose">
-    <h2>Comment utiliser ce référentiel</h2>
-    <p>Commencez par les <a href="library.html?cat=Fundamentals">Fondamentaux CS</a> pour consolider complexité, réseau, concurrence et system design. Appuyez-vous ensuite sur les guides d’<a href="library.html?cat=Architecture">Architecture</a>, de <a href="library.html?cat=Craft">Craft</a> et de <a href="library.html?cat=Quality">Qualité</a> pour structurer vos applications, puis sur <a href="library.html?cat=Delivery">DevSecOps</a> et <a href="library.html?cat=Run">Exploitation</a> pour tenir la production dans la durée.</p>
-    <h2>Un référentiel vérifié comme du code</h2>
-    <p>Le contenu éditorial vit dans <code>content/catalog.py</code>, les 24 schémas SVG dédiés dans <code>content/diagrams.py</code>. Un validateur automatique contrôle les liens, ancres, l’unicité stricte de chaque schéma et l’absence de styles ou scripts inline contraires à la CSP. Le code source est publié sur <a href="https://github.com/soleanos/engineering-atlas" target="_blank" rel="noopener noreferrer">github.com/soleanos/engineering-atlas</a>.</p>
-    <h2>Périmètre et adaptation</h2>
-    <p>Les seuils chiffrés (budgets de bundle, latences cibles, classes de maturité) sont des points de repère pédagogiques à calibrer selon vos contraintes réelles de trafic, budget et criticité.</p>
+    <h2>Comment parcourir ce référentiel</h2>
+    <p>Pour consolider les bases, commencez par les <a href="library.html?cat=Fundamentals">Fondamentaux informatiques</a> (complexité algorithmique, réseau, concurrence et conception système). Poursuivez avec l’<a href="library.html?cat=Architecture">Architecture</a>, le <a href="library.html?cat=Craft">Code propre</a> et la <a href="library.html?cat=Quality">Qualité</a> pour structurer vos applications, puis avec la <a href="library.html?cat=Delivery">Livraison &amp; Sécurité</a> et l’<a href="library.html?cat=Run">Exploitation</a> pour assurer la fiabilité en production.</p>
+    <h2>Un référentiel conçu comme du code</h2>
+    <p>L’ensemble du contenu éditorial réside dans <code>content/catalog.py</code> et les 24 schémas SVG dédiés dans <code>content/diagrams.py</code>. Un script de validation vérifie automatiquement tous les liens, l’unicité de chaque schéma et la conformité CSP avant publication sur <a href="https://github.com/soleanos/engineering-atlas" target="_blank" rel="noopener noreferrer">github.com/soleanos/engineering-atlas</a>.</p>
+    <h2>Adapter les repères au contexte</h2>
+    <p>Les seuils chiffrés proposés (latences, disponibilités, budgets de bundle) constituent des repères pédagogiques à calibrer selon les enjeux métier, le trafic et la taille de votre équipe.</p>
     <p><a class="btn primary" href="library.html">Explorer les {len(GUIDES)} guides →</a> <a class="btn" href="assets.html">Voir les dépôts GitHub ↗</a></p>
   </section>
 </div>""",
@@ -792,6 +783,8 @@ search_index = (
 
 for asset_name in ["site.css", "site.js", "favicon.svg"]:
     shutil.copyfile(ROOT / "src" / asset_name, OUT / "assets" / asset_name)
+
+shutil.copytree(ROOT / "src" / "fonts", OUT / "assets" / "fonts", dirs_exist_ok=True)
 
 (OUT / ".nojekyll").touch()
 

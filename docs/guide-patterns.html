@@ -1,11 +1,11 @@
-<!doctype html><html lang="fr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Un répertoire de solutions éprouvées pour réduire le couplage sans sur-ingénierie."><meta name="theme-color" content="#070b14"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Design patterns (GoF &amp; distribués) · Engineering Atlas</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/search-index.js"></script><script defer src="assets/site.js"></script></head><body><a class="skip" href="#main">Aller au contenu</a><header class="top"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">EA</span><span class="brand-name">Engineering Atlas<small>Software Engineering · Knowledge Base</small></span></a><nav class="topnav" id="topnav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="rules.html">Règles d’or</a><a href="library.html" aria-current="page">Bibliothèque</a><a href="assets.html">Mes assets</a><a href="about.html">Approche</a></nav><div class="controls"><button type="button" class="control search-trigger" data-search aria-label="Rechercher">⌕ <span class="search-label">Rechercher…</span><kbd>Ctrl K</kbd></button><button type="button" class="control icon-btn" id="theme" aria-label="Changer le thème">☀</button><button type="button" class="control mobile-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="topnav">☰</button></div></header><progress class="read-progress" id="read-progress" value="0" max="100" aria-hidden="true"></progress><main id="main"><div class="article-layout"><aside class="sidebar" aria-label="Navigation des guides"><div class="sidebar-label">Navigation</div><a href="library.html">← Tous les guides</a><a href="rules.html">← Toutes les règles</a><div class="sidebar-label">Fondamentaux CS</div><a href="guide-algorithms-structures.html">Algorithmique &amp; structures de données</a><a href="guide-networking-web.html">Réseau, DNS, TLS &amp; HTTP moderne</a><a href="guide-concurrency.html">Concurrence, parallélisme &amp; async</a><a href="guide-system-design.html">System Design &amp; systèmes distribués</a><div class="sidebar-label">Architecture</div><a href="guide-clean-architecture.html">Clean Architecture &amp; hexagonale</a><a href="guide-patterns.html" aria-current="page">Design patterns (GoF &amp; distribués)</a><a href="guide-api-design.html">API REST &amp; Contract First</a><a href="guide-data.html">Données, SQL &amp; événements</a><div class="sidebar-label">Clean Code &amp; Craft</div><a href="guide-clean-code.html">Clean Code, SOLID &amp; dette technique</a><a href="guide-conventions.html">Conventions, Git &amp; documentation vivante</a><div class="sidebar-label">Stacks techniques</div><a href="guide-java-spring.html">Java &amp; Spring Boot en production</a><a href="guide-frontend.html">Angular &amp; qualité frontend</a><a href="guide-graphql-bff.html">BFF, GraphQL &amp; fédération</a><div class="sidebar-label">Qualité &amp; Tests</div><a href="guide-testing.html">Quality engineering &amp; stratégie de test</a><a href="guide-nfr.html">Exigences non fonctionnelles (NFR &amp; SLO)</a><a href="guide-code-review.html">Code review &amp; Pull Requests</a><a href="guide-digital-quality.html">Évaluation de la qualité numérique</a><div class="sidebar-label">DevSecOps &amp; Sécurité</div><a href="guide-cicd.html">CI/CD, GitOps &amp; DevSecOps</a><a href="guide-security.html">Sécurité applicative &amp; supply chain</a><div class="sidebar-label">Exploitation &amp; SRE</div><a href="guide-observability.html">Observabilité, SRE &amp; incidents</a><div class="sidebar-label">Leadership &amp; IA</div><a href="guide-project-framing.html">Cadrage, C4, DoR &amp; conception technique</a><a href="guide-leadership.html">Posture Tech Lead &amp; arbitrages</a><a href="guide-agentic.html">Engineering agentique &amp; IA maîtrisée</a></aside><article class="article" data-accent="architecture"><div class="breadcrumbs"><a href="index.html">Accueil</a> / <a href="library.html">Bibliothèque</a> / Architecture</div><span class="eyebrow">◇ Architecture</span><h1>Design patterns (GoF &amp; distribués)</h1><p class="lead">Un répertoire de solutions éprouvées pour réduire le couplage sans sur-ingénierie.</p><div class="article-meta"><span class="tag">Synthèse ingénieur</span><span class="tag">4 min de lecture</span><span class="tag">Schéma dédié</span></div><figure class="diagram" data-diagram="patterns" data-accent="architecture"><div class="diagram-bar"><span>◉ &nbsp; ARBRE DE DÉCISION / DESIGN PATTERNS</span><span class="diagram-id">PATTERNS</span></div><div class="diagram-canvas"><svg viewBox="0 0 640 300" role="img" aria-labelledby="diag-patterns-title diag-patterns-desc"><title id="diag-patterns-title">Arbre de décision pour choisir un design pattern</title><desc id="diag-patterns-desc">Arbre orientant d'abord vers la simplicité puis vers les quatre familles : création, structure, comportement et distribué.</desc><g stroke="var(--line)" stroke-width="1.5" fill="none">
+<!doctype html><html lang="fr" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Connaître les patrons de conception classiques (« Gang of Four ») et distribués pour choisir le bon outil au bon moment."><meta name="theme-color" content="#ffffff"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Patrons de conception &amp; architectures distribuées · Engineering Atlas</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/search-index.js"></script><script defer src="assets/site.js"></script></head><body><a class="skip" href="#main">Aller au contenu</a><header class="top"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">EA</span><span class="brand-name">Engineering Atlas</span></a><nav class="topnav" id="topnav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="rules.html">Règles d’or</a><a href="library.html" aria-current="page">Bibliothèque</a><a href="assets.html">Mes assets</a><a href="about.html">Approche</a></nav><div class="controls"><button type="button" class="control search-trigger" data-search aria-label="Rechercher">⌕ <span class="search-label">Rechercher</span><kbd>Ctrl K</kbd></button><button type="button" class="control icon-btn" id="theme" aria-label="Activer le thème sombre">◐</button><button type="button" class="control mobile-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="topnav">☰</button></div></header><progress class="read-progress" id="read-progress" value="0" max="100" aria-hidden="true"></progress><main id="main"><div class="article-layout"><aside class="sidebar" aria-label="Navigation des guides"><div class="sidebar-label">Navigation</div><a href="library.html">← Tous les guides</a><a href="rules.html">← Toutes les règles</a><div class="sidebar-label">Fondamentaux informatiques</div><a href="guide-algorithms-structures.html">Algorithmique &amp; structures de données</a><a href="guide-networking-web.html">Réseau, protocoles web &amp; HTTP</a><a href="guide-concurrency.html">Concurrence, parallélisme &amp; asynchrone</a><a href="guide-system-design.html">Conception système &amp; montée en charge</a><div class="sidebar-label">Architecture</div><a href="guide-clean-architecture.html">Architecture propre &amp; hexagonale</a><a href="guide-patterns.html" aria-current="page">Patrons de conception &amp; architectures distribuées</a><a href="guide-api-design.html">Conception d’API REST &amp; contrats</a><a href="guide-data.html">Données, SQL &amp; événements</a><div class="sidebar-label">Clean Code &amp; bonnes pratiques</div><a href="guide-clean-code.html">Code propre, principes SOLID &amp; dette technique</a><a href="guide-conventions.html">Conventions, Git &amp; documentation vivante</a><div class="sidebar-label">Stacks techniques</div><a href="guide-java-spring.html">Java &amp; Spring Boot en production</a><a href="guide-frontend.html">Angular &amp; qualité frontend</a><a href="guide-graphql-bff.html">Passerelles d’API, GraphQL &amp; fédération</a><div class="sidebar-label">Qualité &amp; Tests</div><a href="guide-testing.html">Qualité logicielle &amp; stratégie de test</a><a href="guide-nfr.html">Exigences de performance &amp; disponibilité</a><a href="guide-code-review.html">Revue de code &amp; Pull Requests</a><a href="guide-digital-quality.html">Évaluation de la qualité numérique</a><div class="sidebar-label">Livraison &amp; Sécurité</div><a href="guide-cicd.html">Intégration continue, déploiement &amp; sécurité</a><a href="guide-security.html">Sécurité applicative &amp; chaîne logicielle</a><div class="sidebar-label">Exploitation &amp; fiabilité</div><a href="guide-observability.html">Observabilité, fiabilité &amp; gestion d’incidents</a><div class="sidebar-label">Leadership &amp; IA</div><a href="guide-project-framing.html">Cadrage projet &amp; conception technique</a><a href="guide-leadership.html">Posture Tech Lead &amp; arbitrages</a><a href="guide-agentic.html">Ingénierie assistée par IA &amp; agents</a></aside><article class="article" data-accent="architecture"><div class="breadcrumbs"><a href="index.html">Accueil</a> / <a href="library.html">Bibliothèque</a> / Architecture</div><span class="eyebrow">◇ Architecture</span><h1>Patrons de conception &amp; architectures distribuées</h1><p class="lead">Connaître les patrons de conception classiques (« Gang of Four ») et distribués pour choisir le bon outil au bon moment.</p><div class="article-meta"><span class="tag">Synthèse ingénieur</span><span class="tag">5 min de lecture</span><span class="tag">Schéma dédié</span></div><figure class="diagram" data-diagram="patterns" data-accent="architecture"><div class="diagram-bar"><span>◉ &nbsp; ARBRE DE DÉCISION / DESIGN PATTERNS</span><span class="diagram-id">PATTERNS</span></div><div class="diagram-canvas"><svg viewBox="0 0 640 300" role="img" aria-labelledby="diag-patterns-title diag-patterns-desc"><title id="diag-patterns-title">Arbre de décision pour choisir un design pattern</title><desc id="diag-patterns-desc">Arbre orientant d'abord vers la simplicité puis vers les quatre familles : création, structure, comportement et distribué.</desc><g stroke="var(--line)" stroke-width="1.5" fill="none">
   <path d="M118 150 H164"/>
   <path d="M250 132 V52 H298"/>
   <path d="M250 150 H298"/>
   <path d="M250 168 V248 H298"/>
-  <path d="M412 52 H458 M412 118 H458 M412 184 H458 M412 248 H458"/>
-  <path d="M250 150 V118 H298"/>
-  <path d="M250 150 V184 H298"/>
+  <path d="M406 52 H444 M406 118 H444 M406 184 H444 M406 248 H444"/>
+  <path d="M250 150 V118 H292"/>
+  <path d="M250 150 V184 H292"/>
 </g>
 <g font-family="ui-monospace,SFMono-Regular,Consolas,monospace">
   <rect x="14" y="122" width="106" height="56" rx="10" fill="var(--panel2)" stroke="var(--accent)" stroke-width="1.6"/>
@@ -16,192 +16,192 @@
   <text x="208" y="146" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">Non → Code</text>
   <text x="208" y="162" text-anchor="middle" font-size="9.5" fill="var(--muted)">direct (KISS)</text>
 
-  <rect x="298" y="28" width="114" height="46" rx="8" fill="var(--panel2)" stroke="var(--accent2)"/>
-  <text x="355" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent2)">CRÉATION</text>
-  <text x="355" y="63" text-anchor="middle" font-size="9" fill="var(--muted)">Instancier sans coupler</text>
+  <rect x="292" y="28" width="114" height="46" rx="8" fill="var(--panel2)" stroke="var(--accent2)"/>
+  <text x="349" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent2)">CRÉATION</text>
+  <text x="349" y="63" text-anchor="middle" font-size="9" fill="var(--muted)">Instancier sans coupler</text>
 
-  <rect x="298" y="95" width="114" height="46" rx="8" fill="var(--panel2)" stroke="var(--accent)"/>
-  <text x="355" y="115" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent)">STRUCTURE</text>
-  <text x="355" y="130" text-anchor="middle" font-size="9" fill="var(--muted)">Assembler / Adapter</text>
+  <rect x="292" y="95" width="114" height="46" rx="8" fill="var(--panel2)" stroke="var(--accent)"/>
+  <text x="349" y="115" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent)">STRUCTURE</text>
+  <text x="349" y="130" text-anchor="middle" font-size="9" fill="var(--muted)">Assembler / Adapter</text>
 
-  <rect x="298" y="161" width="114" height="46" rx="8" fill="var(--panel2)" stroke="var(--accent2)"/>
-  <text x="355" y="181" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent2)">COMPORTEMENT</text>
-  <text x="355" y="196" text-anchor="middle" font-size="9" fill="var(--muted)">Flux &amp; algorithmes</text>
+  <rect x="292" y="161" width="114" height="46" rx="8" fill="var(--panel2)" stroke="var(--accent2)"/>
+  <text x="349" y="181" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent2)">COMPORTEMENT</text>
+  <text x="349" y="196" text-anchor="middle" font-size="9" fill="var(--muted)">Flux &amp; algorithmes</text>
 
-  <rect x="298" y="225" width="114" height="46" rx="8" fill="var(--panel2)" stroke="var(--warn)"/>
-  <text x="355" y="245" text-anchor="middle" font-size="10" font-weight="700" fill="var(--warn)">DISTRIBUÉ</text>
-  <text x="355" y="260" text-anchor="middle" font-size="9" fill="var(--muted)">Pannes &amp; consistance</text>
+  <rect x="292" y="225" width="114" height="46" rx="8" fill="var(--panel2)" stroke="var(--warn)"/>
+  <text x="349" y="245" text-anchor="middle" font-size="10" font-weight="700" fill="var(--warn)">DISTRIBUÉ</text>
+  <text x="349" y="260" text-anchor="middle" font-size="9" fill="var(--muted)">Pannes &amp; consistance</text>
 
-  <rect x="458" y="28" width="166" height="46" rx="8" fill="var(--panel)" stroke="var(--line)"/>
-  <text x="541" y="48" text-anchor="middle" font-size="10" fill="var(--text)">Factory · Builder</text>
-  <text x="541" y="63" text-anchor="middle" font-size="9" fill="var(--dim)">Abstract Factory · Prototype</text>
+  <rect x="444" y="28" width="182" height="46" rx="8" fill="var(--panel)" stroke="var(--line)"/>
+  <text x="535" y="48" text-anchor="middle" font-size="9.5" fill="var(--text)">Factory · Builder</text>
+  <text x="535" y="63" text-anchor="middle" font-size="8.5" fill="var(--dim)">Abstract Factory · Prototype</text>
 
-  <rect x="458" y="95" width="166" height="46" rx="8" fill="var(--panel)" stroke="var(--line)"/>
-  <text x="541" y="115" text-anchor="middle" font-size="10" fill="var(--text)">Adapter · Decorator</text>
-  <text x="541" y="130" text-anchor="middle" font-size="9" fill="var(--dim)">Facade · Proxy · Composite</text>
+  <rect x="444" y="95" width="182" height="46" rx="8" fill="var(--panel)" stroke="var(--line)"/>
+  <text x="535" y="115" text-anchor="middle" font-size="9.5" fill="var(--text)">Adapter · Decorator</text>
+  <text x="535" y="130" text-anchor="middle" font-size="8.5" fill="var(--dim)">Facade · Proxy · Composite</text>
 
-  <rect x="458" y="161" width="166" height="46" rx="8" fill="var(--panel)" stroke="var(--line)"/>
-  <text x="541" y="181" text-anchor="middle" font-size="10" fill="var(--text)">Strategy · State · Command</text>
-  <text x="541" y="196" text-anchor="middle" font-size="9" fill="var(--dim)">Observer · Chain · Visitor</text>
+  <rect x="444" y="161" width="182" height="46" rx="8" fill="var(--panel)" stroke="var(--line)"/>
+  <text x="535" y="181" text-anchor="middle" font-size="9.5" fill="var(--text)">Strategy · State · Command</text>
+  <text x="535" y="196" text-anchor="middle" font-size="8.5" fill="var(--dim)">Observer · Chain · Visitor</text>
 
-  <rect x="458" y="225" width="166" height="46" rx="8" fill="var(--panel)" stroke="var(--line)"/>
-  <text x="541" y="245" text-anchor="middle" font-size="10" fill="var(--text)">Outbox · Saga · Circuit Breaker</text>
-  <text x="541" y="260" text-anchor="middle" font-size="9" fill="var(--dim)">CQRS · Strangler Fig · ACL</text>
-</g></svg></div><figcaption class="diagram-caption"><span>Choisir le bon pattern sans sur-abstraire</span><span class="diagram-sub">PROBLÈME RÉEL → CRÉATION / STRUCTURE / COMPORTEMENT / DISTRIBUÉ</span></figcaption></figure><div class="prose"><h2 id="choisir-un-pattern-avec-pragmatisme">Choisir un pattern avec pragmatisme</h2>
-<p>Un pattern n'est pas un trophée à collectionner : il répond à un problème récurrent de couplage ou d'évolutivité au prix d'une indirection supplémentaire. Avant d'en introduire un, vérifier qu'une fonction ou condition directe ne suffit pas.</p>
-<h2 id="les-23-patterns-gof-synthese-decisionnelle">Les 23 patterns GoF : synthèse décisionnelle</h2>
+  <rect x="444" y="225" width="182" height="46" rx="8" fill="var(--panel)" stroke="var(--line)"/>
+  <text x="535" y="245" text-anchor="middle" font-size="9.5" fill="var(--text)">Outbox · Saga · Breaker</text>
+  <text x="535" y="260" text-anchor="middle" font-size="8.5" fill="var(--dim)">CQRS · Strangler Fig · ACL</text>
+</g></svg></div><figcaption class="diagram-caption"><span>Choisir le bon pattern sans sur-abstraire</span><span class="diagram-sub">PROBLÈME RÉEL → CRÉATION / STRUCTURE / COMPORTEMENT / DISTRIBUÉ</span></figcaption></figure><div class="prose"><h2 id="le-probleme-avant-le-patron-de-conception">Le problème avant le patron de conception</h2>
+<p>En ingénierie logicielle, les 23 patrons historiques décrits dans l'ouvrage de référence de 1994 — surnommé le <strong>Gang of Four (GoF)</strong> — fournissent un vocabulaire commun pour résoudre des problèmes récurrents de couplage. Chaque patron ajoute toutefois une indirection : si une fonction directe ou un <code>switch</code> clair suffit, privilégiez la simplicité.</p>
+<h2 id="les-23-patrons-gof-gang-of-four">Les 23 patrons GoF (Gang of Four)</h2>
 <h3 id="creation-maitriser-l-instanciation">Création (maîtriser l'instanciation)</h3>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau défilant"><table>
 <thead>
 <tr>
-  <th>Pattern</th>
+  <th>Patron</th>
   <th>Problème résolu</th>
-  <th>Vigilance</th>
+  <th>Point de vigilance</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>Factory Method</td>
-  <td>Déléguer la création à une sous-classe ou variante</td>
-  <td>Éviter les hiérarchies gratuites</td>
+  <td><strong>Factory Method</strong></td>
+  <td>Déléguer l'instanciation à une fabrique spécialisée</td>
+  <td>Éviter les hiérarchies injustifiées</td>
 </tr>
 <tr>
-  <td>Abstract Factory</td>
-  <td>Produire une famille d'objets cohérents</td>
-  <td>Lourdeur si de nouveaux produits s'ajoutent souvent</td>
+  <td><strong>Abstract Factory</strong></td>
+  <td>Créer une famille cohérente d'objets compatibles</td>
+  <td>Lourd si de nouvelles variantes s'ajoutent souvent</td>
 </tr>
 <tr>
-  <td>Builder</td>
-  <td>Construire progressivement un objet immuable complexe</td>
-  <td>Inutile pour 2 ou 3 champs simples</td>
+  <td><strong>Builder</strong></td>
+  <td>Construire étape par étape un objet complexe</td>
+  <td>Superflu pour un objet comportant peu de champs</td>
 </tr>
 <tr>
-  <td>Prototype</td>
-  <td>Cloner un objet coûteux à initialiser</td>
-  <td>Gérer copie profonde et identité</td>
+  <td><strong>Prototype</strong></td>
+  <td>Dupliquer un objet déjà initialisé à coût élevé</td>
+  <td>Attention aux copies profondes et à l'identité</td>
 </tr>
 <tr>
-  <td>Singleton</td>
-  <td>Contrôler une instance unique</td>
-  <td><strong>Danger d'état global mutable</strong> — préférer le scope DI</td>
+  <td><strong>Singleton</strong></td>
+  <td>Garantir une instance unique partagée</td>
+  <td><strong>Risque d'état global mutable</strong> — déléguer au conteneur d'injection</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="structure-composer-sans-coupler">Structure (composer sans coupler)</h3>
+<h3 id="structure-assembler-les-composants">Structure (assembler les composants)</h3>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau défilant"><table>
 <thead>
 <tr>
-  <th>Pattern</th>
+  <th>Patron</th>
   <th>Problème résolu</th>
-  <th>Vigilance</th>
+  <th>Point de vigilance</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>Adapter</td>
+  <td><strong>Adapter</strong></td>
   <td>Convertir une interface externe vers un port interne</td>
-  <td>Empêcher la fuite des types tiers</td>
+  <td>Éviter la fuite des types tiers dans le domaine</td>
 </tr>
 <tr>
-  <td>Bridge</td>
-  <td>Découpler abstraction et implémentation indépendantes</td>
-  <td>Sur-conception si 1 seule dimension varie</td>
+  <td><strong>Bridge</strong></td>
+  <td>Faire évoluer deux dimensions indépendamment</td>
+  <td>Complexité excessive si une seule dimension varie</td>
 </tr>
 <tr>
-  <td>Composite</td>
-  <td>Traiter uniformément feuille et arborescence</td>
-  <td>Vérifier invariants et cycles</td>
+  <td><strong>Composite</strong></td>
+  <td>Manipuler uniformément un élément et une arborescence</td>
+  <td>Garantir les invariants sur l'ensemble de l'arbre</td>
 </tr>
 <tr>
-  <td>Decorator</td>
-  <td>Ajouter des responsabilités dynamiquement (logging, retry)</td>
-  <td>Ordre d'empilement parfois subtil</td>
+  <td><strong>Decorator</strong></td>
+  <td>Enrichir dynamiquement un comportement (logs, cache)</td>
+  <td>Maîtriser l'ordre d'empilement</td>
 </tr>
 <tr>
-  <td>Facade</td>
-  <td>Offrir un point d'entrée simple à un sous-système</td>
-  <td>Éviter la façade « fourre-tout »</td>
+  <td><strong>Facade</strong></td>
+  <td>Simplifier l'accès à un sous-système complexe</td>
+  <td>Éviter qu'elle ne devienne une classe omnisciente</td>
 </tr>
 <tr>
-  <td>Flyweight</td>
-  <td>Partager l'état intrinsèque immuable en mémoire</td>
-  <td>Réservé aux très grands volumes d'objets</td>
+  <td><strong>Flyweight</strong></td>
+  <td>Partager un état intrinsèque fixe en mémoire</td>
+  <td>Réservé aux volumes massifs d'objets similaires</td>
 </tr>
 <tr>
-  <td>Proxy</td>
-  <td>Contrôler l'accès (cache, lazy, transaction AOP)</td>
-  <td>Effets de bord cachés (ex. self-invocation)</td>
+  <td><strong>Proxy</strong></td>
+  <td>Contrôler l'accès à un objet (droits, <code>@Transactional</code>)</td>
+  <td>Les appels internes (<code>this.</code>) contournent le proxy</td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="comportement-orchestrer-les-flux">Comportement (orchestrer les flux)</h3>
+<h3 id="comportement-orchestrer-les-echanges">Comportement (orchestrer les échanges)</h3>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau défilant"><table>
 <thead>
 <tr>
-  <th>Pattern</th>
+  <th>Patron</th>
   <th>Problème résolu</th>
-  <th>Vigilance</th>
+  <th>Point de vigilance</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>Chain of Responsibility</td>
-  <td>Pipeline de filtres/validations successifs</td>
-  <td>Garantir terminaison et ordre</td>
+  <td><strong>Chain of Responsibility</strong></td>
+  <td>Enchaîner filtres ou validations successives</td>
+  <td>Garantir l'ordre et la condition d'arrêt</td>
 </tr>
 <tr>
-  <td>Command</td>
+  <td><strong>Command</strong></td>
   <td>Encapsuler une action (file, annulation, audit)</td>
-  <td>Idempotence et sérialisation</td>
+  <td>Prévoir l'idempotence en cas de rejeu</td>
 </tr>
 <tr>
-  <td>Interpreter</td>
-  <td>Évaluer une petite grammaire DSL</td>
-  <td>Remplacer par un parser dédié si complexe</td>
+  <td><strong>Interpreter</strong></td>
+  <td>Évaluer une grammaire ou règle simple</td>
+  <td>Préférer un analyseur dédié si la grammaire grandit</td>
 </tr>
 <tr>
-  <td>Iterator</td>
-  <td>Parcourir une collection sans exposer sa structure</td>
-  <td>Cohérence lors de modifications concurrentes</td>
+  <td><strong>Iterator</strong></td>
+  <td>Parcourir une collection sans exposer sa structure interne</td>
+  <td>Gérer la cohérence en cas de modification concurrente</td>
 </tr>
 <tr>
-  <td>Mediator</td>
-  <td>Centraliser les échanges entre collègues</td>
-  <td>Risque de médiateur omniscient</td>
+  <td><strong>Mediator</strong></td>
+  <td>Centraliser les interactions entre composants</td>
+  <td>Éviter un médiateur surchargé</td>
 </tr>
 <tr>
-  <td>Memento</td>
-  <td>Capturer et restaurer un état antérieur</td>
-  <td>Coût mémoire et confidentialité</td>
+  <td><strong>Memento</strong></td>
+  <td>Sauvegarder un état pour le restaurer (annulation)</td>
+  <td>Maîtriser la consommation mémoire</td>
 </tr>
 <tr>
-  <td>Observer</td>
-  <td>Publier des notifications vers des abonnés découplés</td>
-  <td>Désabonnement (fuites) et gestion d'erreurs</td>
+  <td><strong>Observer</strong></td>
+  <td>Notifier des abonnés lors d'un événement</td>
+  <td>Penser au désabonnement pour éviter les fuites mémoire</td>
 </tr>
 <tr>
-  <td>State</td>
-  <td>Changer de comportement selon l'état d'un automate</td>
-  <td>Interdire les transitions invalides</td>
+  <td><strong>State</strong></td>
+  <td>Adapter le comportement d'un objet selon son statut</td>
+  <td>Interdire explicitement les transitions invalides</td>
 </tr>
 <tr>
-  <td>Strategy</td>
-  <td>Substituer un algorithme ou une règle métier</td>
-  <td>Préférer un simple <code>switch</code> pour 2 cas stables</td>
+  <td><strong>Strategy</strong></td>
+  <td>Rendre une règle métier ou un algorithme interchangeable</td>
+  <td>Un simple <code>switch</code> convient pour deux cas stables</td>
 </tr>
 <tr>
-  <td>Template Method</td>
-  <td>Fixer le squelette d'un algorithme avec étapes extensibles</td>
-  <td>Préférer composition + lambdas à l'héritage</td>
+  <td><strong>Template Method</strong></td>
+  <td>Fixer le squelette d'un algorithme avec étapes personnalisables</td>
+  <td>Préférer la composition par lambdas à l'héritage</td>
 </tr>
 <tr>
-  <td>Visitor</td>
-  <td>Ajouter des opérations sur une hiérarchie fermée</td>
-  <td>Coûteux si de nouveaux types apparaissent souvent</td>
+  <td><strong>Visitor</strong></td>
+  <td>Ajouter des opérations sur une hiérarchie de types stable</td>
+  <td>Coûteux si de nouveaux types apparaissent fréquemment</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="exemple-moderne-strategy-via-interface-fonctionnelle">Exemple moderne : Strategy via interface fonctionnelle</h2>
+<h2 id="exemple-java-strategy-via-une-interface-fonctionnelle">Exemple Java : Strategy via une interface fonctionnelle</h2>
 <div class="code-block" data-lang="JAVA"><div class="code-head"><span class="code-lang">JAVA</span></div><pre><code class="language-java">@FunctionalInterface
 public interface PricingPolicy {
     Money apply(Money basePrice);
@@ -213,67 +213,67 @@ public final class Checkout {
     public Money total(Money base) { return policy.apply(base); }
 }
 </code></pre></div>
-<h2 id="patterns-d-architecture-distribuee">Patterns d'architecture distribuée</h2>
+<h2 id="patrons-d-architecture-distribuee">Patrons d'architecture distribuée</h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau défilant"><table>
 <thead>
 <tr>
-  <th>Pattern</th>
-  <th>Usage</th>
+  <th>Patron</th>
+  <th>Quand l'utiliser</th>
   <th>Risque à maîtriser</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>Circuit Breaker</td>
-  <td>Couper les appels vers une dépendance en panne</td>
-  <td>Fallback incohérent avec le métier</td>
+  <td><strong>Circuit Breaker</strong></td>
+  <td>Un service distant devient indisponible</td>
+  <td>Définir un comportement dégradé cohérent</td>
 </tr>
 <tr>
-  <td>Bulkhead</td>
-  <td>Cloisonner pools de threads/connexions par dépendance</td>
-  <td>Sous-utilisation si trop fragmenté</td>
+  <td><strong>Bulkhead</strong></td>
+  <td>Isoler les pools de ressources par dépendance</td>
+  <td>Éviter de fragmenter à l'excès</td>
 </tr>
 <tr>
-  <td>Retry + Jitter</td>
-  <td>Absorber erreurs réseau transitoires</td>
-  <td>Tempête de retries en cascade</td>
+  <td><strong>Retry + Jitter</strong></td>
+  <td>Micro-coupures réseau transitoires</td>
+  <td>Réessayer uniquement les appels sûrs ou idempotents</td>
 </tr>
 <tr>
-  <td>Cache-aside</td>
-  <td>Accélérer les lectures tolérant une fraîcheur bornée</td>
-  <td>Invalidation et <em>thundering herd</em></td>
+  <td><strong>Cache-aside</strong></td>
+  <td>Réduire la charge de lectures répétitives en base</td>
+  <td>Stratégie d'invalidation et d'expiration</td>
 </tr>
 <tr>
-  <td>Transactional Outbox</td>
-  <td>Garantir écriture DB + publication événement</td>
-  <td>Livraison at-least-once → doublons</td>
+  <td><strong>Transactional Outbox</strong></td>
+  <td>Garantir l'atomicité entre écriture SQL et événement</td>
+  <td>Gérer la déduplication côté consommateur</td>
 </tr>
 <tr>
-  <td>Saga (Orchestration/Chorégraphie)</td>
-  <td>Processus long multi-services sans 2PC</td>
-  <td>Conception des actions de compensation</td>
+  <td><strong>Saga</strong></td>
+  <td>Processus réparti sur plusieurs services sans verrou global</td>
+  <td>Concevoir les actions de compensation en cas d'échec</td>
 </tr>
 <tr>
-  <td>CQRS</td>
-  <td>Séparer modèles d'écriture et de lecture optimisés</td>
-  <td>Complexité et délai de projection</td>
+  <td><strong>CQRS</strong> (<em>Command Query Responsibility Segregation</em>)</td>
+  <td>Séparer les modèles d'écriture et de lecture optimisés</td>
+  <td>Gérer le délai de projection (<em>cohérence éventuelle</em>)</td>
 </tr>
 <tr>
-  <td>Strangler Fig</td>
-  <td>Remplacer progressivement un système legacy</td>
-  <td>Double exploitation temporaire</td>
+  <td><strong>Strangler Fig</strong></td>
+  <td>Remplacer un système existant étape par étape</td>
+  <td>Exploiter temporairement les deux systèmes en parallèle</td>
 </tr>
 <tr>
-  <td>BFF</td>
-  <td>Adapter contrat et agrégation à un canal client</td>
-  <td>Fuite de règles métier dans le BFF</td>
+  <td><strong>BFF</strong> (<em>Backend for Frontend</em>)</td>
+  <td>Adapter les données à un canal client précis</td>
+  <td>Ne pas y déplacer les règles métier</td>
 </tr>
 <tr>
-  <td>Anti-Corruption Layer</td>
-  <td>Isoler son domaine d'un modèle tiers incohérent</td>
-  <td>Coût de mapping continu</td>
+  <td><strong>Anti-Corruption Layer</strong></td>
+  <td>Isoler votre cœur métier d'un modèle externe hétérogène</td>
+  <td>Coût continu du mapping</td>
 </tr>
 </tbody>
 </table></div>
-<div class="callout callout-lead"><span class="callout-badge">◎ RÉFLEXE TECH LEAD</span><div class="callout-body"><p>nommer le problème et les compromis avant de nommer le pattern dans un ADR.</p></div></div>
-</div><section class="related-box" aria-label="Pour approfondir"><div class="sidebar-label">Pour approfondir &amp; dépôts associés</div><div class="related-grid"><a class="related-chip" data-accent="architecture" href="guide-clean-architecture.html"><span class="chip-type">GUIDE · Architecture</span><strong>Clean Architecture &amp; hexagonale</strong></a><a class="related-chip" data-accent="craft" href="guide-clean-code.html"><span class="chip-type">GUIDE · Craft</span><strong>Clean Code, SOLID &amp; dette technique</strong></a><a class="related-chip" data-accent="fundamentals" href="guide-system-design.html"><span class="chip-type">GUIDE · Fondamentaux</span><strong>System Design &amp; systèmes distribués</strong></a><a class="related-chip" data-accent="craft" href="rule-12-simplicity.html"><span class="chip-type">RÈGLE 12</span><strong>Simplicité et cohésion</strong></a><a class="related-chip" data-accent="architecture" href="rule-14-resilience.html"><span class="chip-type">RÈGLE 14</span><strong>Résilience explicite</strong></a></div></section><nav class="pager" aria-label="Navigation séquentielle"><a class="pager-link prev" href="guide-clean-architecture.html"><small>← Précédent</small><strong>Clean Architecture &amp; hexagonale</strong></a><a class="pager-link next" href="guide-api-design.html"><small>Suivant →</small><strong>API REST &amp; Contract First</strong></a></nav></article><aside class="toc" aria-label="Sommaire"><div class="sidebar-label">Sur cette page</div><a href="#choisir-un-pattern-avec-pragmatisme">Choisir un pattern avec pragmatisme</a><a href="#les-23-patterns-gof-synthese-decisionnelle">Les 23 patterns GoF : synthèse décisionnelle</a><a href="#exemple-moderne-strategy-via-interface-fonctionnelle">Exemple moderne : Strategy via interface fonctionnelle</a><a href="#patterns-d-architecture-distribuee">Patterns d&#x27;architecture distribuée</a></aside></div></main><footer class="footer"><div class="wrap"><span>ENGINEERING ATLAS / Référentiel d’ingénierie logicielle · 2026</span><span><a href="library.html">Bibliothèque</a> · <a href="rules.html">Règles d’or</a> · <a href="assets.html">Projets &amp; kits</a> · <a href="https://github.com/soleanos" target="_blank" rel="noopener noreferrer">GitHub @soleanos ↗</a> · <a href="#main">Haut de page ↑</a></span></div></footer><dialog class="search-dialog" id="search-dialog" aria-labelledby="search-query"><div class="search-head"><span class="search-glyph" aria-hidden="true">⌕</span><input id="search-query" type="search" placeholder="Big-O, CAP, SOLID, OpenAPI, Kafka, OIDC…" aria-label="Rechercher dans les fiches" autocomplete="off"><button type="button" class="control" id="close-search" aria-label="Fermer la recherche">Esc</button></div><div class="search-results" id="search-results" aria-live="polite"></div><div class="search-foot"><span>↑↓ naviguer</span><span>↵ ouvrir</span><span>Esc fermer</span></div></dialog></body></html>
+<div class="callout callout-lead"><span class="callout-badge">◎ RÉFLEXE TECH LEAD</span><div class="callout-body"><p>formuler clairement le problème et ses contraintes avant d'introduire un patron de conception.</p></div></div>
+</div><section class="related-box" aria-label="Pour approfondir"><div class="sidebar-label">Pour approfondir &amp; dépôts associés</div><div class="related-grid"><a class="related-chip" data-accent="architecture" href="guide-clean-architecture.html"><span class="chip-type">GUIDE · Architecture</span><strong>Architecture propre &amp; hexagonale</strong></a><a class="related-chip" data-accent="craft" href="guide-clean-code.html"><span class="chip-type">GUIDE · Clean Code</span><strong>Code propre, principes SOLID &amp; dette technique</strong></a><a class="related-chip" data-accent="fundamentals" href="guide-system-design.html"><span class="chip-type">GUIDE · Fondamentaux</span><strong>Conception système &amp; montée en charge</strong></a><a class="related-chip" data-accent="craft" href="rule-12-simplicity.html"><span class="chip-type">RÈGLE 12</span><strong>Simplicité et cohésion</strong></a><a class="related-chip" data-accent="architecture" href="rule-14-resilience.html"><span class="chip-type">RÈGLE 14</span><strong>Résilience explicite</strong></a></div></section><nav class="pager" aria-label="Navigation séquentielle"><a class="pager-link prev" href="guide-clean-architecture.html"><small>← Précédent</small><strong>Architecture propre &amp; hexagonale</strong></a><a class="pager-link next" href="guide-api-design.html"><small>Suivant →</small><strong>Conception d’API REST &amp; contrats</strong></a></nav></article><aside class="toc" aria-label="Sommaire"><div class="sidebar-label">Sur cette page</div><a href="#le-probleme-avant-le-patron-de-conception">Le problème avant le patron de conception</a><a href="#les-23-patrons-gof-gang-of-four">Les 23 patrons GoF (Gang of Four)</a><a href="#exemple-java-strategy-via-une-interface-fonctionnelle">Exemple Java : Strategy via une interface fonctionnelle</a><a href="#patrons-d-architecture-distribuee">Patrons d&#x27;architecture distribuée</a></aside></div></main><footer class="footer"><div class="wrap"><span>ENGINEERING ATLAS / Référentiel d’ingénierie logicielle · 2026</span><span><a href="library.html">Bibliothèque</a> · <a href="rules.html">Règles d’or</a> · <a href="assets.html">Projets &amp; kits</a> · <a href="https://github.com/soleanos" target="_blank" rel="noopener noreferrer">GitHub @soleanos ↗</a> · <a href="#main">Haut de page ↑</a></span></div></footer><dialog class="search-dialog" id="search-dialog" aria-labelledby="search-query"><div class="search-head"><span class="search-glyph" aria-hidden="true">⌕</span><input id="search-query" type="search" placeholder="Big-O, CAP, SOLID, OpenAPI, Kafka, OIDC…" aria-label="Rechercher dans les fiches" autocomplete="off"><button type="button" class="control" id="close-search" aria-label="Fermer la recherche">Esc</button></div><div class="search-results" id="search-results" aria-live="polite"></div><div class="search-foot"><span>↑↓ naviguer</span><span>↵ ouvrir</span><span>Esc fermer</span></div></dialog></body></html>

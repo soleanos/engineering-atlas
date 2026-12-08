@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Choisir la bonne structure et maîtriser coûts mémoire, temps et complexité."><meta name="theme-color" content="#070b14"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Algorithmique &amp; structures de données · Engineering Atlas</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/search-index.js"></script><script defer src="assets/site.js"></script></head><body><a class="skip" href="#main">Aller au contenu</a><header class="top"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">EA</span><span class="brand-name">Engineering Atlas<small>Software Engineering · Knowledge Base</small></span></a><nav class="topnav" id="topnav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="rules.html">Règles d’or</a><a href="library.html" aria-current="page">Bibliothèque</a><a href="assets.html">Mes assets</a><a href="about.html">Approche</a></nav><div class="controls"><button type="button" class="control search-trigger" data-search aria-label="Rechercher">⌕ <span class="search-label">Rechercher…</span><kbd>Ctrl K</kbd></button><button type="button" class="control icon-btn" id="theme" aria-label="Changer le thème">☀</button><button type="button" class="control mobile-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="topnav">☰</button></div></header><progress class="read-progress" id="read-progress" value="0" max="100" aria-hidden="true"></progress><main id="main"><div class="article-layout"><aside class="sidebar" aria-label="Navigation des guides"><div class="sidebar-label">Navigation</div><a href="library.html">← Tous les guides</a><a href="rules.html">← Toutes les règles</a><div class="sidebar-label">Fondamentaux CS</div><a href="guide-algorithms-structures.html" aria-current="page">Algorithmique &amp; structures de données</a><a href="guide-networking-web.html">Réseau, DNS, TLS &amp; HTTP moderne</a><a href="guide-concurrency.html">Concurrence, parallélisme &amp; async</a><a href="guide-system-design.html">System Design &amp; systèmes distribués</a><div class="sidebar-label">Architecture</div><a href="guide-clean-architecture.html">Clean Architecture &amp; hexagonale</a><a href="guide-patterns.html">Design patterns (GoF &amp; distribués)</a><a href="guide-api-design.html">API REST &amp; Contract First</a><a href="guide-data.html">Données, SQL &amp; événements</a><div class="sidebar-label">Clean Code &amp; Craft</div><a href="guide-clean-code.html">Clean Code, SOLID &amp; dette technique</a><a href="guide-conventions.html">Conventions, Git &amp; documentation vivante</a><div class="sidebar-label">Stacks techniques</div><a href="guide-java-spring.html">Java &amp; Spring Boot en production</a><a href="guide-frontend.html">Angular &amp; qualité frontend</a><a href="guide-graphql-bff.html">BFF, GraphQL &amp; fédération</a><div class="sidebar-label">Qualité &amp; Tests</div><a href="guide-testing.html">Quality engineering &amp; stratégie de test</a><a href="guide-nfr.html">Exigences non fonctionnelles (NFR &amp; SLO)</a><a href="guide-code-review.html">Code review &amp; Pull Requests</a><a href="guide-digital-quality.html">Évaluation de la qualité numérique</a><div class="sidebar-label">DevSecOps &amp; Sécurité</div><a href="guide-cicd.html">CI/CD, GitOps &amp; DevSecOps</a><a href="guide-security.html">Sécurité applicative &amp; supply chain</a><div class="sidebar-label">Exploitation &amp; SRE</div><a href="guide-observability.html">Observabilité, SRE &amp; incidents</a><div class="sidebar-label">Leadership &amp; IA</div><a href="guide-project-framing.html">Cadrage, C4, DoR &amp; conception technique</a><a href="guide-leadership.html">Posture Tech Lead &amp; arbitrages</a><a href="guide-agentic.html">Engineering agentique &amp; IA maîtrisée</a></aside><article class="article" data-accent="fundamentals"><div class="breadcrumbs"><a href="index.html">Accueil</a> / <a href="library.html">Bibliothèque</a> / Fondamentaux CS</div><span class="eyebrow">λ Fondamentaux CS</span><h1>Algorithmique &amp; structures de données</h1><p class="lead">Choisir la bonne structure et maîtriser coûts mémoire, temps et complexité.</p><div class="article-meta"><span class="tag">Synthèse ingénieur</span><span class="tag">3 min de lecture</span><span class="tag">Schéma dédié</span></div><figure class="diagram" data-diagram="algorithms-structures" data-accent="fundamentals"><div class="diagram-bar"><span>◉ &nbsp; COMPLEXITÉ ASYMPTOTIQUE / BIG-O</span><span class="diagram-id">ALGORITHMS-STRUCTURES</span></div><div class="diagram-canvas"><svg viewBox="0 0 640 300" role="img" aria-labelledby="diag-algorithms-structures-title diag-algorithms-structures-desc"><title id="diag-algorithms-structures-title">Courbes de complexité algorithmique Big-O</title><desc id="diag-algorithms-structures-desc">Comparaison de la croissance des opérations selon la taille d'entrée n pour O(1), O(log n), O(n), O(n log n) et O(n²).</desc><rect width="640" height="300" fill="var(--bg)" opacity="0.35"/>
+<!doctype html><html lang="fr" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Choisir la bonne structure de données et anticiper les coûts temps et mémoire à grande échelle."><meta name="theme-color" content="#ffffff"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Algorithmique &amp; structures de données · Engineering Atlas</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><script defer src="assets/search-index.js"></script><script defer src="assets/site.js"></script></head><body><a class="skip" href="#main">Aller au contenu</a><header class="top"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">EA</span><span class="brand-name">Engineering Atlas</span></a><nav class="topnav" id="topnav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="rules.html">Règles d’or</a><a href="library.html" aria-current="page">Bibliothèque</a><a href="assets.html">Mes assets</a><a href="about.html">Approche</a></nav><div class="controls"><button type="button" class="control search-trigger" data-search aria-label="Rechercher">⌕ <span class="search-label">Rechercher</span><kbd>Ctrl K</kbd></button><button type="button" class="control icon-btn" id="theme" aria-label="Activer le thème sombre">◐</button><button type="button" class="control mobile-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="topnav">☰</button></div></header><progress class="read-progress" id="read-progress" value="0" max="100" aria-hidden="true"></progress><main id="main"><div class="article-layout"><aside class="sidebar" aria-label="Navigation des guides"><div class="sidebar-label">Navigation</div><a href="library.html">← Tous les guides</a><a href="rules.html">← Toutes les règles</a><div class="sidebar-label">Fondamentaux informatiques</div><a href="guide-algorithms-structures.html" aria-current="page">Algorithmique &amp; structures de données</a><a href="guide-networking-web.html">Réseau, protocoles web &amp; HTTP</a><a href="guide-concurrency.html">Concurrence, parallélisme &amp; asynchrone</a><a href="guide-system-design.html">Conception système &amp; montée en charge</a><div class="sidebar-label">Architecture</div><a href="guide-clean-architecture.html">Architecture propre &amp; hexagonale</a><a href="guide-patterns.html">Patrons de conception &amp; architectures distribuées</a><a href="guide-api-design.html">Conception d’API REST &amp; contrats</a><a href="guide-data.html">Données, SQL &amp; événements</a><div class="sidebar-label">Clean Code &amp; bonnes pratiques</div><a href="guide-clean-code.html">Code propre, principes SOLID &amp; dette technique</a><a href="guide-conventions.html">Conventions, Git &amp; documentation vivante</a><div class="sidebar-label">Stacks techniques</div><a href="guide-java-spring.html">Java &amp; Spring Boot en production</a><a href="guide-frontend.html">Angular &amp; qualité frontend</a><a href="guide-graphql-bff.html">Passerelles d’API, GraphQL &amp; fédération</a><div class="sidebar-label">Qualité &amp; Tests</div><a href="guide-testing.html">Qualité logicielle &amp; stratégie de test</a><a href="guide-nfr.html">Exigences de performance &amp; disponibilité</a><a href="guide-code-review.html">Revue de code &amp; Pull Requests</a><a href="guide-digital-quality.html">Évaluation de la qualité numérique</a><div class="sidebar-label">Livraison &amp; Sécurité</div><a href="guide-cicd.html">Intégration continue, déploiement &amp; sécurité</a><a href="guide-security.html">Sécurité applicative &amp; chaîne logicielle</a><div class="sidebar-label">Exploitation &amp; fiabilité</div><a href="guide-observability.html">Observabilité, fiabilité &amp; gestion d’incidents</a><div class="sidebar-label">Leadership &amp; IA</div><a href="guide-project-framing.html">Cadrage projet &amp; conception technique</a><a href="guide-leadership.html">Posture Tech Lead &amp; arbitrages</a><a href="guide-agentic.html">Ingénierie assistée par IA &amp; agents</a></aside><article class="article" data-accent="fundamentals"><div class="breadcrumbs"><a href="index.html">Accueil</a> / <a href="library.html">Bibliothèque</a> / Fondamentaux informatiques</div><span class="eyebrow">λ Fondamentaux informatiques</span><h1>Algorithmique &amp; structures de données</h1><p class="lead">Choisir la bonne structure de données et anticiper les coûts temps et mémoire à grande échelle.</p><div class="article-meta"><span class="tag">Synthèse ingénieur</span><span class="tag">3 min de lecture</span><span class="tag">Schéma dédié</span></div><figure class="diagram" data-diagram="algorithms-structures" data-accent="fundamentals"><div class="diagram-bar"><span>◉ &nbsp; COMPLEXITÉ ASYMPTOTIQUE / BIG-O</span><span class="diagram-id">ALGORITHMS-STRUCTURES</span></div><div class="diagram-canvas"><svg viewBox="0 0 640 300" role="img" aria-labelledby="diag-algorithms-structures-title diag-algorithms-structures-desc"><title id="diag-algorithms-structures-title">Courbes de complexité algorithmique Big-O</title><desc id="diag-algorithms-structures-desc">Comparaison de la croissance des opérations selon la taille d'entrée n pour O(1), O(log n), O(n), O(n log n) et O(n²).</desc><rect width="640" height="300" fill="var(--bg)" opacity="0.35"/>
 <path d="M70 250 L70 30 L470 30 L470 250 Z" fill="var(--panel2)" opacity="0.4"/>
 <path d="M70 250 L70 155 Q200 168 470 185 L470 250 Z" fill="var(--accent)" opacity="0.08"/>
 <path d="M70 30 L240 30 Q165 120 70 250 Z" fill="var(--warn)" opacity="0.09"/>
@@ -28,110 +28,110 @@
 <g transform="translate(245,212)" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10">
   <rect width="212" height="28" rx="6" fill="var(--panel)" stroke="var(--line)"/>
   <text x="106" y="18" text-anchor="middle" fill="var(--muted)">n = 10⁶ → log₂(n) ≈ 20 ops</text>
-</g></svg></div><figcaption class="diagram-caption"><span>Croissance des temps d&#x27;exécution selon n</span><span class="diagram-sub">COURBES O(1) À O(n²) · ZONES DE COÛT ET CHOIX DE STRUCTURES</span></figcaption></figure><div class="prose"><h2 id="penser-en-ordres-de-grandeur-big-o">Penser en ordres de grandeur (Big-O)</h2>
-<p>Avant d'optimiser une ligne de code, vérifier la complexité asymptotique sur la volumétrie cible. Passer de <code>O(n²)</code> à <code>O(n log n)</code> ou <code>O(n)</code> apporte des gains impossibles à obtenir par micro-optimisation matérielle.</p>
+</g></svg></div><figcaption class="diagram-caption"><span>Croissance des temps d&#x27;exécution selon n</span><span class="diagram-sub">COURBES O(1) À O(n²) · ZONES DE COÛT ET CHOIX DE STRUCTURES</span></figcaption></figure><div class="prose"><h2 id="anticiper-la-montee-en-charge-avec-big-o">Anticiper la montée en charge avec Big-O</h2>
+<p>Un traitement instantané sur 50 éléments en test peut saturer un serveur face à 50 000 éléments en production. La notation <strong>Big-O</strong> décrit comment le nombre d'opérations évolue lorsque la taille d'entrée (<code>n</code>) augmente.</p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau défilant"><table>
 <thead>
 <tr>
   <th>Complexité</th>
-  <th>Nom</th>
-  <th><code>n = 10 000</code></th>
-  <th>Usage typique</th>
+  <th>Signification</th>
+  <th>Pour <code>n = 10 000</code></th>
+  <th>Exemple courant</th>
 </tr>
 </thead>
 <tbody>
 <tr>
   <td><code>O(1)</code></td>
-  <td>Constante</td>
+  <td>Temps constant</td>
   <td>1 op</td>
-  <td>Accès tableau, HashMap (moyenne), Set</td>
+  <td>Accès par index dans un tableau ou une <code>HashMap</code></td>
 </tr>
 <tr>
   <td><code>O(log n)</code></td>
-  <td>Logarithmique</td>
+  <td>Division par deux à chaque étape</td>
   <td>~14 ops</td>
-  <td>Recherche binaire, index B-Tree</td>
+  <td>Recherche binaire, index SQL B-Tree</td>
 </tr>
 <tr>
   <td><code>O(n)</code></td>
-  <td>Linéaire</td>
+  <td>Parcours linéaire</td>
   <td>10 000 ops</td>
-  <td>Parcours simple, deux pointeurs, fenêtre glissante</td>
+  <td>Parcours simple d'une liste du début à la fin</td>
 </tr>
 <tr>
   <td><code>O(n log n)</code></td>
-  <td>Quasi-linéaire</td>
+  <td>Tri efficace</td>
   <td>~133 000 ops</td>
-  <td>Tri général (Timsort/Quicksort), fusion</td>
+  <td><code>Arrays.sort()</code> / tri standard</td>
 </tr>
 <tr>
   <td><code>O(n²)</code></td>
   <td>Quadratique</td>
-  <td>10⁸ ops</td>
-  <td>Boucles imbriquées — <strong>danger au-delà de quelques milliers d'éléments</strong></td>
+  <td>100 000 000 ops</td>
+  <td>Boucles imbriquées — <strong>risque critique sur gros volumes</strong></td>
 </tr>
 </tbody>
 </table></div>
-<div class="callout callout-warn"><span class="callout-badge">▲ PIÈGE COURANT</span><div class="callout-body"><p>une opération <code>list.contains(x)</code> à l'intérieur d'une boucle sur une autre liste crée une complexité cachée en <code>O(n × m)</code>. Pré-indexer dans un <code>Set</code> ramène l'ensemble à <code>O(n + m)</code>.</p></div></div>
-<h2 id="choisir-la-bonne-structure-de-donnees">Choisir la bonne structure de données</h2>
+<div class="callout callout-warn"><span class="callout-badge">▲ PIÈGE COURANT</span><div class="callout-body"><p>appeler <code>list.contains(x)</code> à l'intérieur d'une boucle sur une autre liste crée une complexité cachée en <code>O(n × m)</code>. Pré-indexer les identifiants dans un <code>Set</code> ramène le coût total à <code>O(n + m)</code>.</p></div></div>
+<h2 id="choisir-la-structure-adaptee">Choisir la structure adaptée</h2>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau défilant"><table>
 <thead>
 <tr>
   <th>Structure</th>
-  <th>Forces</th>
-  <th>Coût / Limite</th>
-  <th>Quand l'utiliser</th>
+  <th>Atout principal</th>
+  <th>Limite à connaître</th>
+  <th>Cas d'usage type</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>Tableau / <code>ArrayList</code></td>
-  <td>Cache-friendly, accès index <code>O(1)</code></td>
-  <td>Insertion milieu <code>O(n)</code></td>
-  <td>Parcours séquentiels, lots en mémoire</td>
+  <td><code>ArrayList</code> / Tableau</td>
+  <td>Mémoire contiguë très favorable au cache CPU</td>
+  <td>Insertion au milieu en <code>O(n)</code></td>
+  <td>Listes standards, parcours séquentiels</td>
 </tr>
 <tr>
   <td><code>HashMap</code> / <code>HashSet</code></td>
-  <td>Recherche/ajout <code>O(1)</code> amorti</td>
-  <td>Pas d'ordre, surcharge mémoire</td>
-  <td>Déduplication, jointures en mémoire, comptages</td>
+  <td>Recherche et ajout en <code>O(1)</code> en moyenne</td>
+  <td>Pas d'ordre garanti, surcoût mémoire</td>
+  <td>Déduplication, comptages, jointures en mémoire</td>
 </tr>
 <tr>
   <td><code>TreeMap</code> / B-Tree</td>
-  <td>Clés triées, requêtes par intervalle <code>O(log n)</code></td>
-  <td><code>O(log n)</code> par accès</td>
-  <td>Index SQL, classements, plages temporelles</td>
+  <td>Clés maintenues triées (<code>O(log n)</code>)</td>
+  <td>Plus lent qu'une table de hachage</td>
+  <td>Classements, requêtes par intervalle</td>
 </tr>
 <tr>
   <td>Tas (<code>PriorityQueue</code>)</td>
-  <td>Minimum/maximum en <code>O(1)</code>, insertion <code>O(log n)</code></td>
+  <td>Accès immédiat au min/max (<code>O(1)</code>)</td>
   <td>Pas de recherche arbitraire</td>
-  <td>Top-K, planification, files prioritaires</td>
+  <td>Extraction Top-K, files prioritaires</td>
 </tr>
 <tr>
   <td>File (<code>ArrayDeque</code>)</td>
-  <td>FIFO/LIFO <code>O(1)</code></td>
-  <td>Taille à borner en prod</td>
-  <td>BFS, buffers bornés, files de tâches</td>
+  <td>Ajout/retrait aux extrémités en <code>O(1)</code></td>
+  <td>Taille à borner explicitement</td>
+  <td>Tampons bornés, parcours en largeur (BFS)</td>
 </tr>
 <tr>
-  <td>Graphe (liste d'adjacence)</td>
-  <td>Relations N-N, plus courts chemins</td>
-  <td>Parcours cycles à protéger</td>
-  <td>Dépendances, routing, permissions hiérarchiques</td>
+  <td>Graphe</td>
+  <td>Modélise des relations libres (N-N)</td>
+  <td>Gérer les cycles lors des parcours</td>
+  <td>Dépendances, routage, hiérarchies</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="techniques-algorithmiques-a-fort-effet-de-levier">Techniques algorithmiques à fort effet de levier</h2>
+<h2 id="cinq-techniques-a-fort-impact">Cinq techniques à fort impact</h2>
 <ul>
-<li><strong>Indexation préalable (Hashing)</strong> : remplacer des recherches répétées par un dictionnaire de correspondance.</li>
-<li><strong>Deux pointeurs &amp; fenêtre glissante</strong> : traiter sous-tableaux, déduplications triées ou rate limiting en <code>O(n)</code> et <code>O(1)</code> mémoire.</li>
-<li><strong>Tris &amp; recherche binaire</strong> : dès qu'une collection est triée ou monotone, la dichotomie répond en quelques comparaisons (y compris sur une plage de réponses).</li>
-<li><strong>BFS / DFS</strong> : BFS pour le plus court chemin non pondéré ou parcours par niveaux ; DFS (itératif si profondeur inconnue) pour détection de cycles et tri topologique.</li>
-<li><strong>Programmation dynamique / mémoïsation</strong> : éviter de recalculer des sous-problèmes chevauchants en stockant les états déjà résolus.</li>
+<li><strong>Indexation préalable</strong> : remplacer les recherches répétées dans une liste par une consultation <code>Map</code> ou <code>Set</code>.</li>
+<li><strong>Deux pointeurs et fenêtre glissante</strong> : traiter une série ordonnée ou un sous-tableau en un seul passage <code>O(n)</code> et <code>O(1)</code> mémoire.</li>
+<li><strong>Recherche binaire (dichotomie)</strong> : diviser l'espace de recherche par deux dès que les données sont triées ou monotones.</li>
+<li><strong>BFS vs DFS</strong> : parcours en largeur (<strong>BFS</strong>, <em>Breadth-First Search</em>) pour le plus court chemin ; parcours en profondeur (<strong>DFS</strong>, <em>Depth-First Search</em>) pour explorer un arbre ou détecter un cycle.</li>
+<li><strong>Mémoïsation</strong> : mettre en cache les résultats de sous-problèmes déjà résolus afin d'éviter les recalculs redondants.</li>
 </ul>
-<h2 id="exemple-dedupliquer-et-joindre-en-o-n-m">Exemple : dédupliquer et joindre en O(n + m)</h2>
-<div class="code-block" data-lang="JAVA"><div class="code-head"><span class="code-lang">JAVA</span></div><pre><code class="language-java">// Évite O(n * m) via list.stream().anyMatch(...)
+<h2 id="exemple-joindre-deux-collections-en-o-n-m">Exemple : joindre deux collections en O(n + m)</h2>
+<div class="code-block" data-lang="JAVA"><div class="code-head"><span class="code-lang">JAVA</span></div><pre><code class="language-java">// Évite O(n * m) via list.stream().anyMatch(...) dans une boucle
 Set&lt;CustomerId&gt; activeIds = activeCustomers.stream()
     .map(Customer::id)
     .collect(Collectors.toSet());
@@ -140,7 +140,7 @@ List&lt;Order&gt; eligibleOrders = orders.stream()
     .filter(order -&gt; activeIds.contains(order.customerId()))
     .toList();
 </code></pre></div>
-<h2 id="memoire-localite-cache-et-pagination">Mémoire, localité cache et pagination</h2>
-<p>La complexité théorique ne dit pas tout : un <code>ArrayList</code> contigu profite du préchargement L1/L2 du processeur, là où une <code>LinkedList</code> disperse les pointeurs en mémoire et déclenche des cache misses coûteux. Côté données volumineuses, privilégier le streaming et la pagination par curseur (keyset) plutôt que de charger des collections non bornées en RAM.</p>
-<div class="callout callout-tip"><span class="callout-badge">◆ À RETENIR</span><div class="callout-body"><p>borner systématiquement la taille des structures en mémoire (caches LRU, files, requêtes) et mesurer sur des jeux de taille réaliste avant d'optimiser davantage.</p></div></div>
-</div><section class="related-box" aria-label="Pour approfondir"><div class="sidebar-label">Pour approfondir &amp; dépôts associés</div><div class="related-grid"><a class="related-chip" data-accent="fundamentals" href="guide-system-design.html"><span class="chip-type">GUIDE · Fondamentaux</span><strong>System Design &amp; systèmes distribués</strong></a><a class="related-chip" data-accent="architecture" href="guide-data.html"><span class="chip-type">GUIDE · Architecture</span><strong>Données, SQL &amp; événements</strong></a><a class="related-chip" data-accent="stack" href="guide-java-spring.html"><span class="chip-type">GUIDE · Stacks</span><strong>Java &amp; Spring Boot en production</strong></a><a class="related-chip" data-accent="craft" href="rule-12-simplicity.html"><span class="chip-type">RÈGLE 12</span><strong>Simplicité et cohésion</strong></a><a class="related-chip" data-accent="quality" href="rule-13-testing.html"><span class="chip-type">RÈGLE 13</span><strong>Tests orientés risques</strong></a></div></section><nav class="pager" aria-label="Navigation séquentielle"><span class="pager-spacer"></span><a class="pager-link next" href="guide-networking-web.html"><small>Suivant →</small><strong>Réseau, DNS, TLS &amp; HTTP moderne</strong></a></nav></article><aside class="toc" aria-label="Sommaire"><div class="sidebar-label">Sur cette page</div><a href="#penser-en-ordres-de-grandeur-big-o">Penser en ordres de grandeur (Big-O)</a><a href="#choisir-la-bonne-structure-de-donnees">Choisir la bonne structure de données</a><a href="#techniques-algorithmiques-a-fort-effet-de-levier">Techniques algorithmiques à fort effet de levier</a><a href="#exemple-dedupliquer-et-joindre-en-o-n-m">Exemple : dédupliquer et joindre en O(n + m)</a><a href="#memoire-localite-cache-et-pagination">Mémoire, localité cache et pagination</a></aside></div></main><footer class="footer"><div class="wrap"><span>ENGINEERING ATLAS / Référentiel d’ingénierie logicielle · 2026</span><span><a href="library.html">Bibliothèque</a> · <a href="rules.html">Règles d’or</a> · <a href="assets.html">Projets &amp; kits</a> · <a href="https://github.com/soleanos" target="_blank" rel="noopener noreferrer">GitHub @soleanos ↗</a> · <a href="#main">Haut de page ↑</a></span></div></footer><dialog class="search-dialog" id="search-dialog" aria-labelledby="search-query"><div class="search-head"><span class="search-glyph" aria-hidden="true">⌕</span><input id="search-query" type="search" placeholder="Big-O, CAP, SOLID, OpenAPI, Kafka, OIDC…" aria-label="Rechercher dans les fiches" autocomplete="off"><button type="button" class="control" id="close-search" aria-label="Fermer la recherche">Esc</button></div><div class="search-results" id="search-results" aria-live="polite"></div><div class="search-foot"><span>↑↓ naviguer</span><span>↵ ouvrir</span><span>Esc fermer</span></div></dialog></body></html>
+<h2 id="memoire-et-localite-du-cache-processeur">Mémoire et localité du cache processeur</h2>
+<p>Un <code>ArrayList</code> stocke ses références en bloc continu, ce qui permet au processeur de précharger les données efficacement, contrairement à une <code>LinkedList</code> dont les nœuds sont dispersés en mémoire. Sur de très grands ensembles, privilégier le traitement par flux (<em>streaming</em>) et la pagination par curseur plutôt que le chargement intégral en mémoire vive.</p>
+<div class="callout callout-tip"><span class="callout-badge">◆ À RETENIR</span><div class="callout-body"><p>borner systématiquement la taille des caches et des files en mémoire, puis mesurer sur des jeux de données réalistes avant toute micro-optimisation.</p></div></div>
+</div><section class="related-box" aria-label="Pour approfondir"><div class="sidebar-label">Pour approfondir &amp; dépôts associés</div><div class="related-grid"><a class="related-chip" data-accent="fundamentals" href="guide-system-design.html"><span class="chip-type">GUIDE · Fondamentaux</span><strong>Conception système &amp; montée en charge</strong></a><a class="related-chip" data-accent="architecture" href="guide-data.html"><span class="chip-type">GUIDE · Architecture</span><strong>Données, SQL &amp; événements</strong></a><a class="related-chip" data-accent="stack" href="guide-java-spring.html"><span class="chip-type">GUIDE · Stacks</span><strong>Java &amp; Spring Boot en production</strong></a><a class="related-chip" data-accent="craft" href="rule-12-simplicity.html"><span class="chip-type">RÈGLE 12</span><strong>Simplicité et cohésion</strong></a><a class="related-chip" data-accent="quality" href="rule-13-testing.html"><span class="chip-type">RÈGLE 13</span><strong>Tests orientés risques</strong></a></div></section><nav class="pager" aria-label="Navigation séquentielle"><span class="pager-spacer"></span><a class="pager-link next" href="guide-networking-web.html"><small>Suivant →</small><strong>Réseau, protocoles web &amp; HTTP</strong></a></nav></article><aside class="toc" aria-label="Sommaire"><div class="sidebar-label">Sur cette page</div><a href="#anticiper-la-montee-en-charge-avec-big-o">Anticiper la montée en charge avec Big-O</a><a href="#choisir-la-structure-adaptee">Choisir la structure adaptée</a><a href="#cinq-techniques-a-fort-impact">Cinq techniques à fort impact</a><a href="#exemple-joindre-deux-collections-en-o-n-m">Exemple : joindre deux collections en O(n + m)</a><a href="#memoire-et-localite-du-cache-processeur">Mémoire et localité du cache processeur</a></aside></div></main><footer class="footer"><div class="wrap"><span>ENGINEERING ATLAS / Référentiel d’ingénierie logicielle · 2026</span><span><a href="library.html">Bibliothèque</a> · <a href="rules.html">Règles d’or</a> · <a href="assets.html">Projets &amp; kits</a> · <a href="https://github.com/soleanos" target="_blank" rel="noopener noreferrer">GitHub @soleanos ↗</a> · <a href="#main">Haut de page ↑</a></span></div></footer><dialog class="search-dialog" id="search-dialog" aria-labelledby="search-query"><div class="search-head"><span class="search-glyph" aria-hidden="true">⌕</span><input id="search-query" type="search" placeholder="Big-O, CAP, SOLID, OpenAPI, Kafka, OIDC…" aria-label="Rechercher dans les fiches" autocomplete="off"><button type="button" class="control" id="close-search" aria-label="Fermer la recherche">Esc</button></div><div class="search-results" id="search-results" aria-live="polite"></div><div class="search-foot"><span>↑↓ naviguer</span><span>↵ ouvrir</span><span>Esc fermer</span></div></dialog></body></html>

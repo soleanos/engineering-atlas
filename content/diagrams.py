@@ -27,70 +27,79 @@ def _svg(
 DIAGRAMS: dict[str, dict[str, str]] = {
     "home": {
         "id": "home",
-        "eyebrow": "ENGINEERING ATLAS / SYSTEM MAP",
+        "eyebrow": "ENGINEERING ATLAS / CARTE SYSTÈME",
         "title": "Carte des pratiques d'ingénierie logicielle",
-        "caption": "FONDAMENTAUX · DESIGN · BUILD · QUALITÉ · SHIP · RUN",
+        "caption": "FONDAMENTAUX · CONCEPTION · CODE · QUALITÉ · LIVRAISON · EXPLOITATION",
         "svg": _svg(
             "home",
-            "0 0 540 370",
-            "Carte systémique des pratiques d'ingénierie",
-            "Le cœur métier et les invariants sont reliés aux six axes de l'ingénierie logicielle.",
+            "0 0 640 440",
+            "Carte systémique des pratiques d'ingénierie logicielle",
+            "Le cœur logiciel au centre, relié aux six pôles : Fondamentaux, Architecture, Code & stacks, Qualité, Livraison et Exploitation.",
             """<defs>
-<pattern id="home-dots" width="20" height="20" patternUnits="userSpaceOnUse">
-  <circle cx="1.5" cy="1.5" r="0.9" fill="var(--dim)" opacity="0.25"/>
+<pattern id="home-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+  <circle cx="1.5" cy="1.5" r="1" fill="var(--dim)" opacity="0.22"/>
 </pattern>
 <radialGradient id="home-glow" cx="50%" cy="50%" r="50%">
-  <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.24"/>
+  <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.22"/>
   <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
 </radialGradient>
 </defs>
-<rect width="540" height="370" fill="url(#home-dots)"/>
-<circle cx="270" cy="185" r="145" fill="url(#home-glow)"/>
-<g fill="none" stroke="var(--line)" stroke-width="1">
-  <circle cx="270" cy="185" r="142" stroke-dasharray="4 6"/>
-  <circle cx="270" cy="185" r="102" opacity="0.7"/>
+<rect width="640" height="440" fill="url(#home-dots)"/>
+<circle class="map-halo" cx="320" cy="220" r="130" fill="url(#home-glow)"/>
+<g fill="none" stroke="var(--line-strong)" stroke-width="1">
+  <circle class="map-orbit" cx="320" cy="220" r="160" stroke-dasharray="3 9" opacity="0.8"/>
+  <circle class="map-orbit map-orbit-rev" cx="320" cy="220" r="118" stroke-dasharray="1 7" opacity="0.9"/>
 </g>
-<g fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.75">
-  <line x1="270" y1="68" x2="270" y2="122"/>
-  <line x1="382" y1="118" x2="328" y2="154"/>
-  <line x1="382" y1="252" x2="328" y2="216"/>
-  <line x1="270" y1="302" x2="270" y2="248"/>
-  <line x1="158" y1="252" x2="212" y2="216"/>
-  <line x1="158" y1="118" x2="212" y2="154"/>
+<g class="map-flow" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" opacity="0.8">
+  <line x1="320" y1="84" x2="320" y2="142"/>
+  <line x1="430" y1="160" x2="388" y2="186"/>
+  <line x1="430" y1="280" x2="388" y2="254"/>
+  <line x1="320" y1="356" x2="320" y2="298"/>
+  <line x1="210" y1="280" x2="252" y2="254"/>
+  <line x1="210" y1="160" x2="252" y2="186"/>
 </g>
-<g fill="var(--panel2)" stroke="var(--line)" stroke-width="1.2">
-  <rect x="200" y="18" width="140" height="48" rx="10"/>
-  <rect x="380" y="88" width="142" height="50" rx="10"/>
-  <rect x="380" y="232" width="142" height="50" rx="10"/>
-  <rect x="200" y="304" width="140" height="48" rx="10"/>
-  <rect x="18" y="232" width="142" height="50" rx="10"/>
-  <rect x="18" y="88" width="142" height="50" rx="10"/>
+<g class="map-node map-node-1">
+  <rect x="216" y="20" width="208" height="64" rx="12" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.2"/>
+  <rect x="216" y="36" width="3" height="32" rx="1.5" fill="var(--cat-fundamentals)"/>
+  <text x="320" y="48" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="15" font-weight="700" fill="var(--text)"><tspan font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="var(--cat-fundamentals)">01</tspan>  Fondamentaux</text>
+  <text x="320" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="var(--dim)">Algorithmes · Réseau · Concurrence</text>
 </g>
-<g text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Consolas,monospace">
-  <text x="270" y="37" font-size="10" font-weight="700" fill="var(--accent)">01 / FONDAMENTAUX</text>
-  <text x="270" y="54" font-size="11" fill="var(--text)">Algo · Réseau · Concurrence</text>
-  <text x="451" y="108" font-size="10" font-weight="700" fill="var(--accent)">02 / ARCHITECTURE</text>
-  <text x="451" y="125" font-size="11" fill="var(--text)">Hexagonale · API · Data</text>
-  <text x="451" y="252" font-size="10" font-weight="700" fill="var(--accent)">03 / BUILD &amp; CRAFT</text>
-  <text x="451" y="269" font-size="11" fill="var(--text)">SOLID · Java · Angular</text>
-  <text x="270" y="323" font-size="10" font-weight="700" fill="var(--accent)">04 / QUALITÉ</text>
-  <text x="270" y="340" font-size="11" fill="var(--text)">Tests · NFR · Reviews</text>
-  <text x="89" y="252" font-size="10" font-weight="700" fill="var(--accent)">05 / DEVSECOPS</text>
-  <text x="89" y="269" font-size="11" fill="var(--text)">CI/CD · Sécurité · SBOM</text>
-  <text x="89" y="108" font-size="10" font-weight="700" fill="var(--accent)">06 / RUN &amp; LEAD</text>
-  <text x="89" y="125" font-size="11" fill="var(--text)">SLO · Traces · IA · ADR</text>
+<g class="map-node map-node-2">
+  <rect x="426" y="108" width="208" height="64" rx="12" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.2"/>
+  <rect x="426" y="124" width="3" height="32" rx="1.5" fill="var(--cat-architecture)"/>
+  <text x="530" y="136" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="15" font-weight="700" fill="var(--text)"><tspan font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="var(--cat-architecture)">02</tspan>  Architecture</text>
+  <text x="530" y="156" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="var(--dim)">Hexagonale · API · Données</text>
 </g>
-<polygon points="270,120 330,152 330,218 270,250 210,218 210,152" fill="var(--panel)" stroke="var(--accent)" stroke-width="2"/>
-<polygon points="270,134 316,159 316,211 270,236 224,211 224,159" fill="none" stroke="var(--accent2)" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
-<g text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Consolas,monospace">
-  <text x="270" y="179" font-size="12" font-weight="700" fill="var(--text)">SOFTWARE</text>
-  <text x="270" y="195" font-size="12" font-weight="700" fill="var(--accent)">CORE</text>
-  <text x="270" y="212" font-size="9" fill="var(--dim)">VALUE &amp; INVARIANTS</text>
+<g class="map-node map-node-3">
+  <rect x="426" y="268" width="208" height="64" rx="12" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.2"/>
+  <rect x="426" y="284" width="3" height="32" rx="1.5" fill="var(--cat-craft)"/>
+  <text x="530" y="296" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="15" font-weight="700" fill="var(--text)"><tspan font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="var(--cat-craft)">03</tspan>  Code &amp; stacks</text>
+  <text x="530" y="316" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="var(--dim)">Code propre · Java · Angular</text>
 </g>
-<g fill="var(--accent)">
-  <circle cx="270" cy="84" r="3.5"/><circle cx="355" cy="136" r="3.5"/>
-  <circle cx="355" cy="234" r="3.5"/><circle cx="270" cy="286" r="3.5"/>
-  <circle cx="185" cy="234" r="3.5"/><circle cx="185" cy="136" r="3.5"/>
+<g class="map-node map-node-4">
+  <rect x="216" y="356" width="208" height="64" rx="12" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.2"/>
+  <rect x="216" y="372" width="3" height="32" rx="1.5" fill="var(--cat-quality)"/>
+  <text x="320" y="384" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="15" font-weight="700" fill="var(--text)"><tspan font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="var(--cat-quality)">04</tspan>  Qualité</text>
+  <text x="320" y="404" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="var(--dim)">Tests · Performance · Revues</text>
+</g>
+<g class="map-node map-node-5">
+  <rect x="6" y="268" width="208" height="64" rx="12" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.2"/>
+  <rect x="6" y="284" width="3" height="32" rx="1.5" fill="var(--cat-delivery)"/>
+  <text x="110" y="296" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="15" font-weight="700" fill="var(--text)"><tspan font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="var(--cat-delivery)">05</tspan>  Livraison</text>
+  <text x="110" y="316" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="var(--dim)">CI/CD · Sécurité · Dépendances</text>
+</g>
+<g class="map-node map-node-6">
+  <rect x="6" y="108" width="208" height="64" rx="12" fill="var(--panel)" stroke="var(--line-strong)" stroke-width="1.2"/>
+  <rect x="6" y="124" width="3" height="32" rx="1.5" fill="var(--cat-run)"/>
+  <text x="110" y="136" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="15" font-weight="700" fill="var(--text)"><tspan font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="var(--cat-run)">06</tspan>  Exploitation</text>
+  <text x="110" y="156" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" fill="var(--dim)">Traces · Fiabilité · Pilotage</text>
+</g>
+<g class="map-core">
+  <polygon points="320,140 389,180 389,260 320,300 251,260 251,180" fill="var(--panel)" stroke="var(--accent)" stroke-width="1.8"/>
+  <polygon points="320,152 379,186 379,254 320,288 261,254 261,186" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2 4" opacity="0.55"/>
+  <text x="320" y="214" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="800" fill="var(--text)">Cœur</text>
+  <text x="320" y="236" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="800" fill="var(--accent)">logiciel</text>
+  <text x="320" y="257" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--dim)">valeur &amp; invariants</text>
 </g>""",
         ),
     },
@@ -391,9 +400,9 @@ DIAGRAMS: dict[str, dict[str, str]] = {
   <path d="M250 132 V52 H298"/>
   <path d="M250 150 H298"/>
   <path d="M250 168 V248 H298"/>
-  <path d="M412 52 H458 M412 118 H458 M412 184 H458 M412 248 H458"/>
-  <path d="M250 150 V118 H298"/>
-  <path d="M250 150 V184 H298"/>
+  <path d="M406 52 H444 M406 118 H444 M406 184 H444 M406 248 H444"/>
+  <path d="M250 150 V118 H292"/>
+  <path d="M250 150 V184 H292"/>
 </g>
 <g font-family="ui-monospace,SFMono-Regular,Consolas,monospace">
   <rect x="14" y="122" width="106" height="56" rx="10" fill="var(--panel2)" stroke="var(--accent)" stroke-width="1.6"/>
@@ -404,37 +413,37 @@ DIAGRAMS: dict[str, dict[str, str]] = {
   <text x="208" y="146" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">Non → Code</text>
   <text x="208" y="162" text-anchor="middle" font-size="9.5" fill="var(--muted)">direct (KISS)</text>
 
-  <rect x="298" y="28" width="114" height="46" rx="8" fill="var(--panel2)" stroke="var(--accent2)"/>
-  <text x="355" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent2)">CRÉATION</text>
-  <text x="355" y="63" text-anchor="middle" font-size="9" fill="var(--muted)">Instancier sans coupler</text>
+  <rect x="292" y="28" width="114" height="46" rx="8" fill="var(--panel2)" stroke="var(--accent2)"/>
+  <text x="349" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent2)">CRÉATION</text>
+  <text x="349" y="63" text-anchor="middle" font-size="9" fill="var(--muted)">Instancier sans coupler</text>
 
-  <rect x="298" y="95" width="114" height="46" rx="8" fill="var(--panel2)" stroke="var(--accent)"/>
-  <text x="355" y="115" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent)">STRUCTURE</text>
-  <text x="355" y="130" text-anchor="middle" font-size="9" fill="var(--muted)">Assembler / Adapter</text>
+  <rect x="292" y="95" width="114" height="46" rx="8" fill="var(--panel2)" stroke="var(--accent)"/>
+  <text x="349" y="115" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent)">STRUCTURE</text>
+  <text x="349" y="130" text-anchor="middle" font-size="9" fill="var(--muted)">Assembler / Adapter</text>
 
-  <rect x="298" y="161" width="114" height="46" rx="8" fill="var(--panel2)" stroke="var(--accent2)"/>
-  <text x="355" y="181" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent2)">COMPORTEMENT</text>
-  <text x="355" y="196" text-anchor="middle" font-size="9" fill="var(--muted)">Flux &amp; algorithmes</text>
+  <rect x="292" y="161" width="114" height="46" rx="8" fill="var(--panel2)" stroke="var(--accent2)"/>
+  <text x="349" y="181" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent2)">COMPORTEMENT</text>
+  <text x="349" y="196" text-anchor="middle" font-size="9" fill="var(--muted)">Flux &amp; algorithmes</text>
 
-  <rect x="298" y="225" width="114" height="46" rx="8" fill="var(--panel2)" stroke="var(--warn)"/>
-  <text x="355" y="245" text-anchor="middle" font-size="10" font-weight="700" fill="var(--warn)">DISTRIBUÉ</text>
-  <text x="355" y="260" text-anchor="middle" font-size="9" fill="var(--muted)">Pannes &amp; consistance</text>
+  <rect x="292" y="225" width="114" height="46" rx="8" fill="var(--panel2)" stroke="var(--warn)"/>
+  <text x="349" y="245" text-anchor="middle" font-size="10" font-weight="700" fill="var(--warn)">DISTRIBUÉ</text>
+  <text x="349" y="260" text-anchor="middle" font-size="9" fill="var(--muted)">Pannes &amp; consistance</text>
 
-  <rect x="458" y="28" width="166" height="46" rx="8" fill="var(--panel)" stroke="var(--line)"/>
-  <text x="541" y="48" text-anchor="middle" font-size="10" fill="var(--text)">Factory · Builder</text>
-  <text x="541" y="63" text-anchor="middle" font-size="9" fill="var(--dim)">Abstract Factory · Prototype</text>
+  <rect x="444" y="28" width="182" height="46" rx="8" fill="var(--panel)" stroke="var(--line)"/>
+  <text x="535" y="48" text-anchor="middle" font-size="9.5" fill="var(--text)">Factory · Builder</text>
+  <text x="535" y="63" text-anchor="middle" font-size="8.5" fill="var(--dim)">Abstract Factory · Prototype</text>
 
-  <rect x="458" y="95" width="166" height="46" rx="8" fill="var(--panel)" stroke="var(--line)"/>
-  <text x="541" y="115" text-anchor="middle" font-size="10" fill="var(--text)">Adapter · Decorator</text>
-  <text x="541" y="130" text-anchor="middle" font-size="9" fill="var(--dim)">Facade · Proxy · Composite</text>
+  <rect x="444" y="95" width="182" height="46" rx="8" fill="var(--panel)" stroke="var(--line)"/>
+  <text x="535" y="115" text-anchor="middle" font-size="9.5" fill="var(--text)">Adapter · Decorator</text>
+  <text x="535" y="130" text-anchor="middle" font-size="8.5" fill="var(--dim)">Facade · Proxy · Composite</text>
 
-  <rect x="458" y="161" width="166" height="46" rx="8" fill="var(--panel)" stroke="var(--line)"/>
-  <text x="541" y="181" text-anchor="middle" font-size="10" fill="var(--text)">Strategy · State · Command</text>
-  <text x="541" y="196" text-anchor="middle" font-size="9" fill="var(--dim)">Observer · Chain · Visitor</text>
+  <rect x="444" y="161" width="182" height="46" rx="8" fill="var(--panel)" stroke="var(--line)"/>
+  <text x="535" y="181" text-anchor="middle" font-size="9.5" fill="var(--text)">Strategy · State · Command</text>
+  <text x="535" y="196" text-anchor="middle" font-size="8.5" fill="var(--dim)">Observer · Chain · Visitor</text>
 
-  <rect x="458" y="225" width="166" height="46" rx="8" fill="var(--panel)" stroke="var(--line)"/>
-  <text x="541" y="245" text-anchor="middle" font-size="10" fill="var(--text)">Outbox · Saga · Circuit Breaker</text>
-  <text x="541" y="260" text-anchor="middle" font-size="9" fill="var(--dim)">CQRS · Strangler Fig · ACL</text>
+  <rect x="444" y="225" width="182" height="46" rx="8" fill="var(--panel)" stroke="var(--line)"/>
+  <text x="535" y="245" text-anchor="middle" font-size="9.5" fill="var(--text)">Outbox · Saga · Breaker</text>
+  <text x="535" y="260" text-anchor="middle" font-size="8.5" fill="var(--dim)">CQRS · Strangler Fig · ACL</text>
 </g>""",
         ),
     },
