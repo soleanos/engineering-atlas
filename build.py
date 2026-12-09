@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -216,6 +217,17 @@ def render_markdown_article(md_text: str) -> tuple[str, list[tuple[str, str]]]:
     return rendered, headings
 
 
+ASSET_VERSION: dict[str, str] = {
+    name: hashlib.sha256((ROOT / "src" / name).read_bytes()).hexdigest()[:8]
+    for name in ("tokens.css", "site.css", "site.js", "favicon.svg")
+}
+
+
+def asset_url(name: str) -> str:
+    ver = ASSET_VERSION.get(name)
+    return f"assets/{name}?v={ver}" if ver else f"assets/{name}"
+
+
 def page_shell(title: str, desc: str, active: str, body: str, progress: bool = False) -> str:
     nav = "".join(link(href, label, href == active) for href, label in PAGES)
     progress_bar = (
@@ -232,11 +244,11 @@ def page_shell(title: str, desc: str, active: str, body: str, progress: bool = F
         f'<meta name="theme-color" content="#F3F8FC">'
         f'<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; style-src \'self\'; img-src \'self\' data:; connect-src \'self\'; object-src \'none\'; base-uri \'none\'; form-action \'none\'">'
         f"<title>{E(title)} · Engineering Atlas</title>"
-        f'<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">'
-        f'<link rel="stylesheet" href="assets/tokens.css">'
-        f'<link rel="stylesheet" href="assets/site.css">'
+        f'<link rel="icon" href="{asset_url("favicon.svg")}" type="image/svg+xml">'
+        f'<link rel="stylesheet" href="{asset_url("tokens.css")}">'
+        f'<link rel="stylesheet" href="{asset_url("site.css")}">'
         f'<script defer src="assets/search-index.js"></script>'
-        f'<script defer src="assets/site.js"></script>'
+        f'<script defer src="{asset_url("site.js")}"></script>'
         f"</head><body>"
         f'<a class="skip" href="#main">Aller au contenu</a>'
         f'<header class="top">'
