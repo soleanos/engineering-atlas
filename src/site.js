@@ -4,8 +4,36 @@
   const root = document.documentElement;
   const themeBtn = document.querySelector('#theme');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const schemeMeta = document.querySelector('meta[name="color-scheme"]');
+  const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+  const THEME_KEY = 'atlas-theme';
 
-  function updateTheme(theme) {
+  const storage = {
+    get(k) {
+      try {
+        return localStorage.getItem(k);
+      } catch {
+        return null;
+      }
+    },
+    set(k, v) {
+      try {
+        localStorage.setItem(k, v);
+      } catch {}
+    },
+    remove(k) {
+      try {
+        localStorage.removeItem(k);
+      } catch {}
+    },
+  };
+
+  function getSavedTheme() {
+    const val = storage.get(THEME_KEY);
+    return val === 'dark' || val === 'light' ? val : null;
+  }
+
+  function applyTheme(theme, override) {
     root.dataset.theme = theme;
     if (themeBtn) {
       themeBtn.textContent = theme === 'dark' ? '☀' : '◐';
@@ -15,24 +43,42 @@
       );
     }
     if (themeMeta) {
-      themeMeta.setAttribute('content', theme === 'dark' ? '#09090b' : '#ffffff');
+      themeMeta.setAttribute('content', theme === 'dark' ? '#081A29' : '#F3F8FC');
     }
-    try {
-      localStorage.setItem('atlas-theme', theme);
-    } catch {}
+    if (schemeMeta) {
+      schemeMeta.setAttribute('content', override || 'light dark');
+    }
   }
 
-  let savedTheme = null;
-  try {
-    savedTheme = localStorage.getItem('atlas-theme');
-  } catch {}
-  updateTheme(savedTheme === 'dark' ? 'dark' : 'light');
+  function syncTheme() {
+    const saved = getSavedTheme();
+    const resolved = saved || (darkMedia.matches ? 'dark' : 'light');
+    applyTheme(resolved, saved);
+  }
+
+  syncTheme();
 
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
-      updateTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      const system = darkMedia.matches ? 'dark' : 'light';
+      if (next === system) {
+        storage.remove(THEME_KEY);
+        applyTheme(next, null);
+      } else {
+        storage.set(THEME_KEY, next);
+        applyTheme(next, next);
+      }
     });
   }
+
+  darkMedia.addEventListener('change', () => {
+    if (!getSavedTheme()) syncTheme();
+  });
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === THEME_KEY || e.key === null) syncTheme();
+  });
 
   // Apparition douce des blocs au défilement (uniquement ceux hors écran)
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -50,7 +96,7 @@
             const el = entry.target;
             setTimeout(() => {
               el.classList.remove('reveal', 'is-visible', 'reveal-d0', 'reveal-d1', 'reveal-d2', 'reveal-d3');
-            }, 1000);
+            }, 720);
           }
         });
       },
@@ -68,14 +114,21 @@
   const mobileToggle = document.querySelector('.mobile-toggle');
   const topnav = document.querySelector('.topnav');
   if (mobileToggle && topnav) {
+    const closeMenu = (restoreFocus = false) => {
+      topnav.classList.remove('open');
+      mobileToggle.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) mobileToggle.focus();
+    };
     mobileToggle.addEventListener('click', () => {
       const opened = topnav.classList.toggle('open');
       mobileToggle.setAttribute('aria-expanded', String(opened));
     });
+    topnav.addEventListener('click', (e) => {
+      if (e.target.closest('a')) closeMenu(false);
+    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && topnav.classList.contains('open')) {
-        topnav.classList.remove('open');
-        mobileToggle.setAttribute('aria-expanded', 'false');
+        closeMenu(true);
       }
     });
   }
@@ -325,9 +378,14 @@
     }
   }
 
+  let lastFocusedBeforeSearch = null;
+
   function openSearch() {
     if (!dialog || !queryInput) return;
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      lastFocusedBeforeSearch = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      dialog.showModal();
+    }
     queryInput.focus();
     renderSearch();
   }
@@ -357,6 +415,12 @@
   if (dialog) {
     dialog.addEventListener('click', (e) => {
       if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      if (lastFocusedBeforeSearch && lastFocusedBeforeSearch.isConnected) {
+        lastFocusedBeforeSearch.focus();
+      }
+      lastFocusedBeforeSearch = null;
     });
   }
   document.addEventListener('keydown', (e) => {

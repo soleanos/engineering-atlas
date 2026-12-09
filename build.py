@@ -224,14 +224,16 @@ def page_shell(title: str, desc: str, active: str, body: str, progress: bool = F
         else ""
     )
     return (
-        f'<!doctype html><html lang="fr" data-theme="light"><head>'
+        f'<!doctype html><html lang="fr"><head>'
         f'<meta charset="utf-8">'
         f'<meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<meta name="description" content="{E(desc, quote=True)}">'
-        f'<meta name="theme-color" content="#ffffff">'
+        f'<meta name="color-scheme" content="light dark">'
+        f'<meta name="theme-color" content="#F3F8FC">'
         f'<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; style-src \'self\'; img-src \'self\' data:; connect-src \'self\'; object-src \'none\'; base-uri \'none\'; form-action \'none\'">'
         f"<title>{E(title)} · Engineering Atlas</title>"
         f'<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">'
+        f'<link rel="stylesheet" href="assets/tokens.css">'
         f'<link rel="stylesheet" href="assets/site.css">'
         f'<script defer src="assets/search-index.js"></script>'
         f'<script defer src="assets/site.js"></script>'
@@ -781,7 +783,7 @@ search_index = (
     encoding="utf-8",
 )
 
-for asset_name in ["site.css", "site.js", "favicon.svg"]:
+for asset_name in ["tokens.css", "site.css", "site.js", "favicon.svg"]:
     shutil.copyfile(ROOT / "src" / asset_name, OUT / "assets" / asset_name)
 
 shutil.copytree(ROOT / "src" / "fonts", OUT / "assets" / "fonts", dirs_exist_ok=True)
